@@ -10,19 +10,20 @@ const imgs = [
   r("remote", "Drone flying over a misty mountain valley", "Drone imagery"),
 ];
 const lines = [
-  ["Climate and infectious diseases", "How temperature, rainfall and heat shape infectious disease and health outcomes across Latin America."],
-  ["Dengue and other arboviruses", "Transmission trends and force of infection from surveillance and serosurveys in Peru."],
-  ["Malaria in the Amazon", "Spatial units, human mobility and outbreak response in Amazon-basin communities."],
-  ["Sero-epidemiology", "Community serosurveys with multiplex serology in villages of the Peruvian Amazon."],
-  ["Bayesian and spatio-temporal models", "Catalytic, spatio-temporal and distributed-lag models for transmission and exposure-response."],
-  ["Remote sensing", "Drone and satellite imagery for environmental monitoring and disease surveillance."],
+  ["Climate and infectious diseases", "How temperature, rainfall and heat shape infectious disease and health outcomes across Latin America.", [["Surface urban heat islands across vulnerable populations", "https://doi.org/10.1088/1748-9326/acdca9"], ["PM2.5 exposure across 340 Latin American cities", "https://doi.org/10.1088/1748-9326/ae20a4"]]],
+  ["Dengue and other arboviruses", "Transmission trends and force of infection from surveillance and serosurveys in Peru.", [["Rapid geographic expansion of local dengue transmission in Peru", "https://doi.org/10.1371/journal.pntd.0013001"]]],
+  ["Malaria in the Amazon", "Spatial units, human mobility and outbreak response in Amazon-basin communities.", [["Watershed-based spatial units for malaria", "https://doi.org/10.1371/journal.pgph.0007553"], ["Malaria response in the Amazon, study protocol", "https://doi.org/10.1136/bmjopen-2023-078911"]]],
+  ["Sero-epidemiology", "Community serosurveys with multiplex serology in villages of the Peruvian Amazon.", []],
+  ["Bayesian and spatio-temporal models", "Catalytic, spatio-temporal and distributed-lag models for transmission and exposure-response.", []],
+  ["Remote sensing", "Drone and satellite imagery for environmental monitoring and disease surveillance.", [["Low-cost environmental monitoring framework", "https://doi.org/10.1038/s41598-026-74610-4"], ["Ethics of drone use for environment and health", "https://doi.org/10.1098/rsos.251530"]]],
 ];
 ---
 <Story id="research" side="right" title="Research" lede="Lines of work across climate, infectious diseases and the methods behind them." imgs={imgs}>
-  {lines.map(([t, d], i) => (
+  {lines.map(([t, d, ps], i) => (
     <article class="step" data-img={i}>
       <h3 class="big" data-scrub>{t}</h3>
       <p class="body" data-scrub>{d}</p>
+      {ps.length > 0 && <ul class="papers" data-scrub>{ps.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul>}
     </article>
   ))}
 </Story>

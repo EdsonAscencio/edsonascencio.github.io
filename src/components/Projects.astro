@@ -15,9 +15,10 @@ const imgs = [
   {projects.map((x, i) => (
     <article class="step" data-img={i + 1}>
       <p class="kicker" data-scrub><span class="num">{x.years}</span></p>
-      <h3 class="big" data-scrub>{x.name}</h3>
-      <p class="meta" data-scrub><span class="role">{x.role}</span><span class="muted">{x.funder}</span></p>
+      <h3 class="big" data-scrub>{x.url ? <a class="plain" href={x.url}>{x.name}</a> : x.name}</h3>
+      <p class="meta" data-scrub><span class="role">{x.role}</span><span class="muted">{x.funderUrl ? <a href={x.funderUrl}>{x.funder}</a> : x.funder}</span></p>
       <p class="body" data-scrub>{x.text}</p>
+      {x.papers && <ul class="papers" data-scrub>{x.papers.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul>}
     </article>
   ))}
 </Story>

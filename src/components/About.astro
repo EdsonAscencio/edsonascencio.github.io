@@ -5,14 +5,14 @@ import { bio, interests, education } from "../data/site.js";
   <div class="wrap grid">
     <div>
       <h2>About</h2>
-      {bio.map((p) => <p class="lead">{p}</p>)}
+      {bio.map((p) => <p class="lead" set:html={p} />)}
     </div>
     <aside>
       <h3>Research interests</h3>
       <ul class="tags">{interests.map((i) => <li>{i}</li>)}</ul>
       <h3 class="edu-h">Education</h3>
       <ul class="edu">
-        {education.map((e) => <li><strong>{e.degree}</strong><span class="muted">{e.place}</span><span class="muted num">{e.years}</span></li>)}
+        {education.map((e) => <li><strong>{e.degree}</strong><span class="muted">{e.url ? <a href={e.url}>{e.place}</a> : e.place}</span><span class="muted num">{e.years}</span></li>)}
       </ul>
     </aside>
   </div>

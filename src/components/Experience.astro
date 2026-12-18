@@ -6,13 +6,13 @@ import { experience, honors } from "../data/site.js";
     <div>
       <h2>Experience</h2>
       <ol class="tl">
-        {experience.map((e) => <li><span class="num muted">{e.years}</span><div><h3>{e.role}</h3><p class="muted">{e.org}</p></div></li>)}
+        {experience.map((e) => <li><span class="num muted">{e.years}</span><div><h3>{e.role}</h3><p class="muted">{e.url ? <a href={e.url}>{e.org}</a> : e.org}</p></div></li>)}
       </ol>
     </div>
     <div>
       <h2>Honors</h2>
       <ul class="hon">
-        {honors.map((h) => <li><h3>{h.name}</h3><p class="muted">{h.org}{h.year && <span class="num"> · {h.year}</span>}</p></li>)}
+        {honors.map((h) => <li><h3>{h.name}</h3><p class="muted">{h.url ? <a href={h.url}>{h.org}</a> : h.org}{h.year && <span class="num"> · {h.year}</span>}</p></li>)}
       </ul>
     </div>
   </div>

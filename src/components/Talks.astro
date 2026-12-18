@@ -11,7 +11,7 @@ const imgs = [
     <article class="step tight" data-img={/ASTMH/.test(t.venue) ? 1 : 0}>
       <p class="kicker" data-scrub><span class="num">{t.year}</span><span class="kind">{t.kind}</span></p>
       <h3 class="mid" data-scrub>{t.title}</h3>
-      <p class="muted" data-scrub>{t.venue}</p>
+      <p class="muted" data-scrub>{t.url ? <a href={t.url}>{t.venue}</a> : t.venue}</p>
     </article>
   ))}
 </Story>

@@ -36,6 +36,7 @@ const { title, description } = Astro.props;
         const k = el.parentElement; const i = groups.get(k) ?? 0; groups.set(k, i + 1);
         el.classList.add("rv"); el.style.setProperty("--d", `${Math.min(i, 6) * 60}ms`); io.observe(el);
       });
+      document.querySelectorAll("main a[href^='http']").forEach((l) => { if (l.host !== location.host) { l.target = "_blank"; l.rel = "noopener"; } });
       const scrub = [...document.querySelectorAll("[data-scrub]")];
       let sticking = false;
       const scrubUpdate = () => {
