@@ -2,13 +2,13 @@
 import { talks } from "../data/site.js";
 import Story from "./Story.astro";
 const imgs = [
-  { src: "/img/aerial/iquitos_2200.jpg", set: "/img/aerial/iquitos_1200.jpg 1200w, /img/aerial/iquitos_2200.jpg 2200w", alt: "Aerial view of Iquitos at dusk, with the riverside promenade in the foreground", cap: "Iquitos, Loreto", pos: "50% 70%" },
   { src: "/img/talk_astmh2023.jpg", alt: "Edson Ascencio presenting at the ASTMH 2023 Annual Meeting in Chicago", cap: "ASTMH Annual Meeting, Chicago, 2023", pos: "50% 30%" },
+  { video: "/video/village.mp4", src: "/img/aerial/village_poster.jpg", alt: "Drone flight over a river community in the Peruvian Amazon", cap: "Drone footage from fieldwork, InnovaLab UPCH" },
 ];
 ---
 <Story id="talks" side="right" band title="Talks" lede="Conference presentations, panels and invited talks." imgs={imgs}>
   {talks.map((t) => (
-    <article class="step tight" data-img={/ASTMH/.test(t.venue) ? 1 : 0}>
+    <article class="step tight" data-img={/ASTMH/.test(t.venue) ? 0 : 1}>
       <p class="kicker" data-scrub><span class="num">{t.year}</span><span class="kind">{t.kind}</span></p>
       <h3 class="mid" data-scrub>{t.title}</h3>
       <p class="muted" data-scrub>{t.venue}</p>

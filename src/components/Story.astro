@@ -7,7 +7,9 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
     <div class="frame">
       {imgs.map((m, i) => (
         <figure class={i === 0 ? "on" : ""}>
-          <img src={m.src} srcset={m.set} sizes="100vw" alt={m.alt} loading={i === 0 ? "eager" : "lazy"} style={`object-position:${m.pos ?? "50% 50%"}`} />
+          {m.video
+            ? <video src={m.video} poster={m.src} muted loop playsinline preload="none" aria-label={m.alt} style={`object-position:${m.pos ?? "50% 50%"}`}></video>
+            : <img src={m.src} srcset={m.set} sizes="100vw" alt={m.alt} loading={i === 0 ? "eager" : "lazy"} style={`object-position:${m.pos ?? "50% 50%"}`} />}
         </figure>
       ))}
       <div class="shade"></div>
@@ -33,10 +35,12 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
   .left .frame { clip-path: inset(calc(var(--p) * var(--navh)) calc(var(--p) * var(--half)) calc(var(--p) * 5vh) calc(var(--p) * var(--gap)) round calc(var(--p) * 30px)); }
   figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s ease; }
   figure.on { opacity: 1; }
+  .right figure:first-child { top: calc(var(--p) * var(--navh)); right: calc(var(--p) * var(--gap)); bottom: calc(var(--p) * 5vh); left: calc(var(--p) * var(--half)); }
+  .left figure:first-child { top: calc(var(--p) * var(--navh)); right: calc(var(--p) * var(--half)); bottom: calc(var(--p) * 5vh); left: calc(var(--p) * var(--gap)); }
   .right figure + figure { left: var(--half); right: var(--gap); top: var(--navh); bottom: 5vh; }
   .left figure + figure { left: var(--gap); right: var(--half); top: var(--navh); bottom: 5vh; }
-  figure img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.14 - .1 * var(--p) + var(--z, 0))); transition: transform 1.6s var(--ease-out); }
-  figure:not(.on) img { --z: .06; }
+  figure :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.14 - .1 * var(--p) + var(--z, 0))); transition: transform 1.6s var(--ease-out); }
+  figure:not(.on) :is(img, video) { --z: .06; }
   .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.08) 60%); opacity: calc(1 - var(--p)); }
   .cap { position: absolute; bottom: calc(5vh + 14px); margin: 0; padding: .45rem .85rem; border-radius: 999px; font-size: .8rem; color: #fff; opacity: calc(var(--p) * 4 - 3); pointer-events: auto; }
   .right .cap { left: calc(var(--half) + 14px); }
@@ -58,11 +62,12 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
     .veil { display: block; position: absolute; left: 0; right: 0; top: 0; height: calc(44vh + 40px); background: linear-gradient(to bottom, var(--bg, #fff) calc(100% - 40px), transparent); opacity: calc(var(--p) * 3 - 2); }
     .band .veil { --bg: var(--band); }
     .right figure + figure, .left figure + figure { left: 12px; right: 12px; top: var(--navh); bottom: 56vh; }
+    .right figure:first-child, .left figure:first-child { top: calc(var(--p) * var(--navh)); right: calc(var(--p) * 12px); bottom: calc(var(--p) * 56vh); left: calc(var(--p) * 12px); }
     .cap { left: 24px !important; bottom: calc(56vh + 12px); }
     .intro { bottom: 9vh; }
     .col, .left .col, .right .col { width: auto; margin: 0; padding: 40vh 1.5rem 0; }
   }
-  @media (prefers-reduced-motion: reduce) { figure img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { figure :is(img, video) { transition: none; } }
 </style>
 <script>
   const stories = [...document.querySelectorAll("[data-story]")];
@@ -106,7 +111,10 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
       if (best !== st.cur && st.figs[best]) {
         st.figs[st.cur].classList.remove("on");
         st.figs[best].classList.add("on");
-        st.figs[best].querySelector("img").loading = "eager";
+        const media = st.figs[best].querySelector("img, video");
+        if (media.tagName === "IMG") media.loading = "eager";
+        st.figs.forEach((f, k) => { const v = f.querySelector("video"); if (v && k !== best) v.pause(); });
+        if (media.tagName === "VIDEO" && !still) media.play().catch(() => {});
         st.cur = best;
         st.cap.textContent = st.caps[best];
       }
