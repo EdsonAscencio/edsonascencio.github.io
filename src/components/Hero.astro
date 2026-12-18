@@ -17,7 +17,7 @@ import { person } from "../data/site.js";
         <li><a href={person.links.github}>GitHub</a></li>
       </ul>
     </div>
-    <figure class="photo"><img src="/img/hero_astmh2023.jpg" alt="Edson J. Ascencio presenting at the ASTMH 2023 Annual Meeting" width="663" height="663" fetchpriority="high" /></figure>
+    <figure class="photo"><img src="/img/hero_astmh2023.jpg" alt="Edson J. Ascencio presenting at the ASTMH 2023 Annual Meeting" width="600" height="750" fetchpriority="high" /></figure>
   </div>
 </section>
 <style>
@@ -34,8 +34,8 @@ import { person } from "../data/site.js";
   .ids { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; gap: 1.25rem; font-size: .9rem; }
   .ids a { color: var(--ink2); }
   .ids a:hover { color: var(--ink); }
-  .photo { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--band); }
-  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; display: block; }
+  .photo { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--band); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
   .text > *, .photo { animation: enter .7s var(--ease-out) both; }
   .text > :nth-child(2) { animation-delay: 60ms; } .text > :nth-child(3) { animation-delay: 120ms; }
   .text > :nth-child(4) { animation-delay: 180ms; } .text > :nth-child(5) { animation-delay: 240ms; }
