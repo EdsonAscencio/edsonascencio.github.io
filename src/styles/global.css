@@ -6,7 +6,7 @@
   --wrap: 1040px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 1.0625rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 ::selection { background: #CCE0F5; }
 h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
@@ -23,3 +23,30 @@ section { padding: 6rem 0; }
 .num { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 section.after { padding-top: 4rem; }
+
+.glass {
+  --gb: rgba(255,255,255,.34); --gb2: rgba(255,255,255,.10); --gl: rgba(255,255,255,.55);
+  position: relative; isolation: isolate;
+  background: linear-gradient(135deg, var(--gb), var(--gb2));
+  -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--gl);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.18), inset 0 0 18px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.10);
+}
+.glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(240px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.45), rgba(255,255,255,0) 60%);
+  opacity: .55; transition: opacity .3s ease;
+}
+.glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 38%);
+  mix-blend-mode: soft-light;
+}
+.glass.dark { --gb: rgba(30,30,34,.38); --gb2: rgba(30,30,34,.18); --gl: rgba(255,255,255,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 18px rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.25); }
+.glass.dark::before { opacity: .35; }
+.lg .glass { -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: url(#lg-refract) blur(14px) saturate(180%); }
+@media (prefers-reduced-transparency: reduce) { .glass { background: rgba(255,255,255,.94); backdrop-filter: none; -webkit-backdrop-filter: none; } .glass.dark { background: rgba(29,29,31,.94); } }
+
+.js .rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .7s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0ms); }
+.js .rv.shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rv { transform: none; transition: opacity .3s ease; } }

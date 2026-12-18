@@ -13,8 +13,36 @@ const { title, description } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/img/headshot.jpg" />
     <meta name="theme-color" content="#FFFFFF" />
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    <script is:inline>document.documentElement.classList.add("js");if(navigator.userAgentData&&navigator.userAgentData.brands.some(function(b){return /Chrom/.test(b.brand)}))document.documentElement.classList.add("lg")</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-  <body><slot /></body>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="lg-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="11" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="3" result="soft" />
+        <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <slot />
+    <script>
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("shown"); io.unobserve(e.target); }
+      }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      const groups = new Map();
+      document.querySelectorAll("main section:not(.hero) :is(h2, h3, p, figure, dl > div, ul > li, ol > li)").forEach((el) => {
+        if (el.closest("#pl, .over, .opener, .ids") || el.closest(".rv")) return;
+        const k = el.parentElement; const i = groups.get(k) ?? 0; groups.set(k, i + 1);
+        el.classList.add("rv"); el.style.setProperty("--d", `${Math.min(i, 6) * 60}ms`); io.observe(el);
+      });
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        addEventListener("pointermove", (ev) => {
+          const g = ev.target.closest && ev.target.closest(".glass"); if (!g) return;
+          const r = g.getBoundingClientRect();
+          g.style.setProperty("--mx", `${ev.clientX - r.left}px`); g.style.setProperty("--my", `${ev.clientY - r.top}px`);
+        }, { passive: true });
+      }
+    </script>
+  </body>
 </html>

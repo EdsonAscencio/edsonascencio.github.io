@@ -22,8 +22,8 @@ const stats = [
 <Opener id="publications" img="river" pos="50% 60%" alt="Aerial view of a river and flooded forest in Loreto, Peru" title="Publications" text="Peer-reviewed articles, listed from ORCID and filterable by year and topic." />
 <section class="after">
   <div class="wrap">
-    <dl class="stats">{stats.map(([n, l]) => <div><dt class="num">{n}</dt><dd>{l}</dd></div>)}</dl>
-    <div class="filters">
+    <dl class="stats">{stats.map(([n, l]) => <div><dt class="num" data-count={n}>{n}</dt><dd>{l}</dd></div>)}</dl>
+    <div class="filters glass">
       <label>Year
         <select id="fy"><option value="all">All years</option>{years.map((y) => <option value={y}>{y}</option>)}</select>
       </label>
@@ -52,9 +52,9 @@ const stats = [
   .stats div { margin: 0; }
   .stats dt { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
   .stats dd { margin: .4rem 0 0; color: var(--ink2); font-size: .95rem; }
-  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--hair); }
+  .filters { position: sticky; top: 76px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: .7rem .8rem .7rem 1.2rem; border-radius: 22px; margin-bottom: .75rem; --gb: rgba(255,255,255,.8); --gb2: rgba(255,255,255,.66); --gl: rgba(0,0,0,.06); }
   .filters label { display: flex; align-items: center; gap: .6rem; font-size: .9rem; color: var(--ink2); }
-  select { font: inherit; font-size: .9rem; color: var(--ink); background: var(--band); border: 1px solid transparent; border-radius: 10px; padding: .45rem 2rem .45rem .75rem; appearance: none; background-image: linear-gradient(45deg, transparent 50%, #6E6E73 50%), linear-gradient(135deg, #6E6E73 50%, transparent 50%); background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat; cursor: pointer; transition: border-color .2s ease; }
+  select { font: inherit; font-size: .9rem; color: var(--ink); background-color: rgba(255,255,255,.7); box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(0,0,0,.08); border: 1px solid transparent; border-radius: 10px; padding: .45rem 2rem .45rem .75rem; appearance: none; background-image: linear-gradient(45deg, transparent 50%, #6E6E73 50%), linear-gradient(135deg, #6E6E73 50%, transparent 50%); background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat; cursor: pointer; transition: border-color .2s ease; }
   select:hover { border-color: var(--hair); }
   .count { margin-left: auto; font-size: .9rem; }
   .list { list-style: none; padding: 0; margin: 0; }
@@ -69,6 +69,7 @@ const stats = [
   .tag { color: var(--green); background: var(--green-bg); border-radius: 980px; padding: .15rem .6rem; font-size: .8rem; }
   .more { margin-top: 2rem; }
   @media (max-width: 600px) { .list li { grid-template-columns: 1fr; gap: .25rem; } .count { margin-left: 0; } }
+  @media (max-width: 760px) { .filters { top: 100px; flex-wrap: nowrap; gap: .5rem; padding: .5rem; } .filters label { font-size: 0; gap: 0; flex: 1 1 0; min-width: 0; } .filters select { font-size: .875rem; width: 100%; } .count { display: none; } }
   @media (prefers-reduced-motion: reduce) { .list li.in { animation: none; } }
 </style>
 <script>
@@ -83,5 +84,14 @@ const stats = [
     });
     fc.textContent = `${i} article${i === 1 ? "" : "s"}`; pe.hidden = i > 0;
   };
-  fy.addEventListener("change", apply); ft.addEventListener("change", apply);
+  fy.addEventListener("change", apply);
+  const cio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, end = Number(el.dataset.count);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t0 = performance.now(), dur = 1100;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = "0"; requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach((el) => cio.observe(el)); ft.addEventListener("change", apply);
 </script>

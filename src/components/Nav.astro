@@ -1,20 +1,40 @@
 ---
 const items = [["About", "#about"], ["Fieldwork", "#fieldwork"], ["Publications", "#publications"], ["Projects", "#projects"], ["Experience", "#experience"], ["Talks", "#talks"], ["Contact", "#contact"]];
 ---
-<header class="nav">
-  <div class="wrap row">
-    <a class="name" href="#top">Edson J. Ascencio</a>
-    <nav aria-label="Sections">{items.map(([l, h]) => <a href={h}>{l}</a>)}</nav>
-  </div>
+<header class="nav glass" id="nav">
+  <a class="name" href="#top">Edson J. Ascencio</a>
+  <nav aria-label="Sections">{items.map(([l, h]) => <a href={h}>{l}</a>)}</nav>
 </header>
 <style>
-  .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--hair); }
-  @media (prefers-reduced-transparency: reduce) { .nav { background: #fff; } }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 52px; }
-  .name { color: var(--ink); font-weight: 600; font-size: .95rem; letter-spacing: -0.01em; white-space: nowrap; }
+  .nav { position: fixed; z-index: 50; top: 12px; left: 50%; transform: translateX(-50%); width: min(980px, calc(100% - 24px)); height: 52px; padding: 0 .6rem 0 1.25rem; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; transition: background-color .35s ease, color .35s ease, height .35s var(--ease-out), width .45s var(--ease-out); color: var(--ink); }
+  .nav.small { height: 46px; width: min(860px, calc(100% - 24px)); }
+  .name { color: inherit; font-weight: 600; font-size: .95rem; letter-spacing: -0.01em; white-space: nowrap; }
   .name:hover { text-decoration: none; }
-  nav { display: flex; gap: 1.6rem; overflow-x: auto; scrollbar-width: none; }
-  nav a { color: var(--ink); font-size: .8125rem; opacity: .8; white-space: nowrap; transition: opacity .2s ease; }
-  nav a:hover { opacity: 1; text-decoration: none; }
-  @media (max-width: 720px) { .row { height: auto; padding-top: .7rem; padding-bottom: .7rem; flex-direction: column; align-items: flex-start; gap: .5rem; } nav { width: 100%; gap: 1.2rem; } }
+  nav { display: flex; gap: .15rem; overflow-x: auto; scrollbar-width: none; }
+  nav a { color: inherit; font-size: .8125rem; padding: .45rem .75rem; border-radius: 999px; opacity: .82; white-space: nowrap; transition: opacity .2s ease, background-color .25s ease; }
+  nav a:hover { opacity: 1; text-decoration: none; background: rgba(255,255,255,.35); }
+  nav a.on { opacity: 1; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 4px rgba(0,0,0,.08); }
+  .nav.dark { color: #fff; }
+  .nav.dark nav a:hover { background: rgba(255,255,255,.14); }
+  .nav.dark nav a.on { background: rgba(255,255,255,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+  @media (max-width: 760px) { .nav { height: auto; flex-direction: column; align-items: stretch; gap: .2rem; padding: .55rem .5rem .45rem; border-radius: 22px; } .nav.small { height: auto; } .name { padding-left: .6rem; } nav a { padding: .35rem .6rem; } }
 </style>
+<script>
+  const nav = document.getElementById("nav");
+  const links = [...nav.querySelectorAll("nav a")];
+  const targets = links.map((a) => document.querySelector(a.getAttribute("href")));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = nav.getBoundingClientRect().top + nav.offsetHeight / 2;
+    nav.classList.toggle("small", scrollY > 40);
+    const dark = [...document.querySelectorAll("[data-dark]")].some((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
+    nav.classList.toggle("dark", dark);
+    let cur = -1;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= innerHeight * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === cur));
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+</script>

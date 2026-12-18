@@ -30,3 +30,12 @@ changes (40 ms stagger); everything else static. Reduced motion: opacity only.
 ## Design references
 Distilled from emilkowalski/skills (apple-design, emil-design-eng, animate), pbakaus/impeccable
 and Leonxlnx/taste-skill, read as reference only.
+
+## Liquid glass and scroll (2026-12-17)
+Glass = translucent white (or dark over photos) fill, 14-16 px backdrop blur with 180% saturation,
+bright top inner edge, a highlight that follows the pointer; Chromium adds an SVG displacement
+refraction, Safari and Firefox get blur only. Used on the floating nav (turns dark over photos),
+the hero's second button, the sticky publication filters and the title cards over aerial photos.
+Scroll: hero text lifts and fades, photo shrinks slightly; aerial openers pin while the image
+zooms out and the glass card rises; headings, rows and list items reveal on entry; publication
+counters count up once. Reduced motion: no pinning or movement, opacity only.
