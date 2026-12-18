@@ -8,8 +8,6 @@
   --mono: "Geist Mono Variable", ui-monospace, "SF Mono", monospace;
   --wrap: 1240px;
 }
-:root[data-accent="lime"] { --accent: #C6F432; }
-:root[data-accent="violet"] { --accent: #8B7CFF; }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }

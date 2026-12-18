@@ -1,32 +1,28 @@
 # Edson J. Ascencio: brand system
 
-Personal brand, separate from InnovaLab, Yale and UPCH. Built on the Freedom palette
-(GHES deck, April 2026) and the Portfolio Web Plan in the CV Master.
+Personal brand, separate from InnovaLab, Yale and UPCH. Dark, motion-first. Chosen 2026-12-17.
 
 ## Palette
 | Token | Hex | Use |
 |---|---|---|
-| plum | #2C1F28 | dark backgrounds, headings |
-| magenta | #913770 | primary accent, links, buttons |
-| gold | #E8B84B | highlights, rules, numbers on dark |
-| teal | #198A7C | secondary accent, data |
-| blush | #F7ECF4 | cards, soft panels |
-| mauve | #73586A | muted text |
-| lavender | #B9A3B2 | decoration, borders on dark |
-| paper | #FAF9F7 | page background |
-| ink | #2C2C2C | body text |
+| bg | #0A0A0C | page background |
+| bg2 | #111114 | cards |
+| line | #232328 | rules, borders |
+| text | #F2F0EB | main text |
+| mute | #8E8C88 | secondary text, mono labels |
+| dim | #4A4946 | unlit text, inactive dots |
+| accent (Ember) | #FF5B2E | the one accent: numbers, links on hover, active states |
 
 ## Type
-- Display: Fraunces (variable, self-hosted). Serif headers, as the web plan recommended.
-- Body: Inter (variable, self-hosted).
-- Candara (the deck font) has no web licence; Fraunces replaces it on the web only.
+- Geist (variable) for everything set large and for body text.
+- Geist Mono for labels, years, coordinates, tags (uppercase, wide tracking).
+- Both self-hosted through Fontsource.
 
 ## Mark
-`public/brand/mark.svg`: three stacked bars (the E, read as bands of an epidemic or climate
-series: magenta, gold, teal) beside an open chevron (the A). Plum tile for favicons.
+`public/brand/mark.svg`: an E drawn in eight off-white dots with one Ember dot beside it,
+the same dot language as the hero.
 
 ## Rules
-- No InnovaLab hexagon, no institutional logos in the brand mark.
-- Gold only on plum or as thin rules; never gold text on paper.
+- One accent only; colour otherwise comes from photographs.
 - Motion respects `prefers-reduced-motion`.
-- No third-party requests at runtime: fonts, map and scripts are bundled.
+- No third-party requests at runtime.

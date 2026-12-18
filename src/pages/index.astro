@@ -10,7 +10,6 @@ import MapSection from "../components/MapSection.astro";
 import Publications from "../components/Publications.astro";
 import Talks from "../components/Talks.astro";
 import Contact from "../components/Contact.astro";
-import AccentPicker from "../components/AccentPicker.astro";
 import { person } from "../data/site.js";
 ---
 <Base title={`${person.name} | Climate and infectious disease epidemiology`} description={person.tagline}>
@@ -18,5 +17,4 @@ import { person } from "../data/site.js";
   <main>
     <Hero /><Statement /><About /><Research /><Field /><MapSection /><Publications /><Talks /><Contact />
   </main>
-  <AccentPicker />
 </Base>

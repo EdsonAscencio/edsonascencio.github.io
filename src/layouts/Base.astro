@@ -14,9 +14,6 @@ const { title, description } = Astro.props;
     <meta property="og:image" content="/img/headshot.jpg" />
     <meta name="theme-color" content="#0A0A0C" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script is:inline>
-      const a = localStorage.getItem("accent"); if (a) document.documentElement.dataset.accent = a;
-    </script>
   </head>
   <body>
     <slot />
