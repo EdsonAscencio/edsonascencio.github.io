@@ -13,6 +13,7 @@ const { title, description } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/img/headshot.jpg" />
     <meta name="theme-color" content="#FFFFFF" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body><slot /></body>

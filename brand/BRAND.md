@@ -23,6 +23,7 @@ Headings name their contents (About, Publications, Projects, Experience, Honors,
 No slogans, eyebrows, section numbers or em dashes.
 
 ## Motion
+A Fieldwork band: drone loop that widens to full bleed on scroll, aerial photos with light parallax.
 One entrance in the hero (700 ms, ease-out, staggered); publication rows re-enter when a filter
 changes (40 ms stagger); everything else static. Reduced motion: opacity only.
 
