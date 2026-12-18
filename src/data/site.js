@@ -1,8 +1,10 @@
 export const person = {
   name: "Edson J. Ascencio",
   credentials: "MD",
-  tagline: "Physician-epidemiologist studying how climate and cities shape infectious disease in Latin America.",
-  heroVideo: null,
+  title: "Physician-epidemiologist",
+  subtitle: "Climate and infectious disease epidemiology in Latin America",
+  tagline: "Physician-epidemiologist working on climate and infectious diseases in Latin America.",
+  affiliation: "PhD student, Epidemiology of Microbial Diseases · Yale School of Public Health",
   links: {
     orcid: "https://orcid.org/0000-0002-8340-9236",
     linkedin: "https://www.linkedin.com/in/edson-j-ascencio/",
@@ -12,51 +14,48 @@ export const person = {
 };
 
 export const bio = [
-  "Edson J. Ascencio is a physician and epidemiologist from Peru and a PhD student in Epidemiology of Microbial Diseases at the Yale School of Public Health, advised by Albert Ko. He earned his MD at Universidad Peruana Cayetano Heredia and then joined the Health Innovation Laboratory in Lima, where he leads the Peru team for SALURBAL-Climate, a study of urban health and climate across Latin American cities. He arrived at Yale in 2025 as a Fogarty Global Health Emerging Scholar.",
-  "His work asks how climate and urban growth change where and when dengue and malaria spread. In Loreto, in the Peruvian Amazon, he runs community serosurveys and uses Bayesian force-of-infection models to reconstruct how dengue transmission shifted after a large malaria control campaign ended.",
+  "Edson J. Ascencio is a physician and epidemiologist from Peru and a PhD student in Epidemiology of Microbial Diseases at the Yale School of Public Health, advised by Albert Ko. He earned his MD at Universidad Peruana Cayetano Heredia and worked at the Health Innovation Laboratory in Lima, where he leads the Peru team for SALURBAL-Climate, a study of urban health and climate across Latin American cities. He came to Yale in 2025 as a Fogarty Global Health Emerging Scholar.",
+  "His research examines how climate and urban growth change where and when dengue and malaria spread. In Loreto, in the Peruvian Amazon, he runs community serosurveys and uses Bayesian force-of-infection models to reconstruct dengue transmission over time.",
+];
+
+export const interests = [
+  "Climate and infectious diseases",
+  "Dengue and other arboviruses",
+  "Malaria in the Amazon",
+  "Urban health",
+  "Sero-epidemiology",
+  "Bayesian and spatio-temporal models",
+  "Remote sensing",
 ];
 
 export const education = [
-  { degree: "PhD, Epidemiology of Microbial Diseases", place: "Yale School of Public Health", years: "2026 to present" },
-  { degree: "Global Health Emerging Scholar (Fogarty, NIH)", place: "Yale School of Public Health", years: "2025 to 2026" },
-  { degree: "MD", place: "Universidad Peruana Cayetano Heredia", years: "2017 to 2024" },
+  { degree: "PhD, Epidemiology of Microbial Diseases", place: "Yale School of Public Health", years: "2026 – present" },
+  { degree: "Global Health Emerging Scholar (NIH Fogarty)", place: "Yale School of Public Health", years: "2025 – 2026" },
+  { degree: "Doctor of Medicine (MD)", place: "Universidad Peruana Cayetano Heredia", years: "2017 – 2024" },
 ];
 
-export const research = [
-  {
-    key: "amazon",
-    title: "Dengue in the Amazon",
-    text: "Community serosurveys in Loreto and Bayesian force-of-infection models to reconstruct how dengue transmission changed over time.",
-    tags: ["Serology", "Force of infection", "Bayesian models"],
-    color: "magenta",
-  },
-  {
-    key: "cities",
-    title: "Climate and urban health",
-    text: "Heat, air pollution and urban growth across Latin American cities, as Peru lead for SALURBAL-Climate.",
-    tags: ["Urban heat", "PM2.5", "Remote sensing"],
-    color: "gold",
-  },
-  {
-    key: "spread",
-    title: "Arbovirus expansion",
-    text: "How dengue moves into new communities in Peru, and which climate and mobility conditions come first.",
-    tags: ["Spatio-temporal", "Surveillance", "Climate"],
-    color: "teal",
-  },
-  {
-    key: "malaria",
-    title: "Malaria in the Amazon",
-    text: "Spatial units, mobility and environmental monitoring for malaria prediction in the Amazon basin.",
-    tags: ["Watersheds", "Mobility", "Prediction"],
-    color: "lavender",
-  },
+export const projects = [
+  { name: "Dengue serosurvey and force of infection, Peruvian Amazon", funder: "NIH Fogarty (GHES)", role: "Lead investigator", years: "2025 – present", text: "Community serosurvey in Loreto with multiplex serology and Bayesian catalytic models to reconstruct dengue transmission over time." },
+  { name: "SALURBAL-Climate", funder: "Wellcome Trust", role: "Peru lead", years: "2022 – present", text: "Urban health and climate across Latin American cities: heat, air pollution and urban growth." },
+  { name: "HARMONIZE", funder: "Wellcome Trust", role: "Analyst", years: "2022 – 2025", text: "Harmonising environmental and health data for climate-sensitive disease surveillance in Latin America and the Caribbean." },
+    { name: "Freedom from Infection", funder: "Gates Foundation", role: "Analyst", years: "2023 – 2025", text: "Serosurveys of malaria and other tropical infections in rural villages of the Peruvian Amazon." },
+  { name: "Improving response to malaria outbreaks in Amazon-basin countries", funder: "NIAID", role: "Project manager", years: "2022 – 2023", text: "Multi-country network on malaria, mobility and outbreak response in the Amazon." },
 ];
 
-export const places = [
-  { name: "Iquitos, Loreto", lon: -73.25, lat: -3.75, text: "Dengue and arbovirus serosurveys in peri-urban and rural communities." },
-  { name: "Lima", lon: -77.04, lat: -12.05, text: "Health Innovation Laboratory, UPCH. Urban heat and SALURBAL-Climate Peru." },
-  { name: "New Haven", lon: -72.92, lat: 41.31, text: "Yale School of Public Health. PhD and GHES fellowship." },
+export const experience = [
+  { role: "PhD Student, Epidemiology of Microbial Diseases", org: "Yale School of Public Health", years: "2026 – present" },
+  { role: "Epidemiologist, Yale team seconded to the Bundibugyo Ebola outbreak response", org: "Africa CDC", years: "2026 – present" },
+  { role: "Postdoctoral Fellow, Global Health Emerging Scholars (NIH Fogarty)", org: "Yale School of Public Health", years: "2025 – 2026" },
+  { role: "Senior Analyst", org: "Health Innovation Laboratory, Instituto de Medicina Tropical Alexander von Humboldt, UPCH", years: "2022 – 2025" },
+  { role: "Research Assistant and Trainee", org: "Health Innovation Laboratory, UPCH", years: "2021 – 2022" },
+];
+
+export const honors = [
+  { name: "Global Health Futures Award", org: "Yale Institute for Global Health", year: 2026 },
+  { name: "Global Health Emerging Scholars Fellowship", org: "Yale University, NIH Fogarty", year: 2025 },
+  { name: "RENACYT Researcher, Level VII", org: "CONCYTEC, Peru", year: null },
+  { name: "Training Scholarship", org: "Duke Global Health Institute", year: null },
+  { name: "Training Scholarship", org: "Universidad San Francisco de Quito", year: null },
 ];
 
 export const talks = [

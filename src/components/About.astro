@@ -1,53 +1,31 @@
 ---
-import { bio, education, talks } from "../data/site.js";
-import pubs from "../data/publications.json";
-const years = pubs.works.map((w) => w.year).filter(Boolean);
-const stats = [
-  { n: pubs.works.length, label: "Peer-reviewed articles" },
-  { n: talks.length, label: "Talks and posters" },
-  { n: Math.max(...years) - Math.min(...years) + 1, label: "Years publishing" },
-];
+import { bio, interests, education } from "../data/site.js";
 ---
-<section id="about">
+<section id="about" class="band">
   <div class="wrap grid">
-    <figure class="clip"><img src="/img/headshot.jpg" alt="Edson J. Ascencio" width="846" height="900" loading="lazy" /></figure>
     <div>
-      <p class="label reveal"><b>01</b> About</p>
-      {bio.map((p) => <p class="reveal body">{p}</p>)}
-      <ul class="edu reveal">
-        {education.map((e) => <li><span>{e.years}</span><div><strong>{e.degree}</strong><em>{e.place}</em></div></li>)}
-      </ul>
+      <h2>About</h2>
+      {bio.map((p) => <p class="lead">{p}</p>)}
     </div>
-  </div>
-  <div class="wrap stats">
-    {stats.map((s) => <div class="stat reveal"><b data-count={s.n}>0</b><span>{s.label}</span></div>)}
+    <aside>
+      <h3>Research interests</h3>
+      <ul class="tags">{interests.map((i) => <li>{i}</li>)}</ul>
+      <h3 class="edu-h">Education</h3>
+      <ul class="edu">
+        {education.map((e) => <li><strong>{e.degree}</strong><span class="muted">{e.place}</span><span class="muted num">{e.years}</span></li>)}
+      </ul>
+    </aside>
   </div>
 </section>
 <style>
-  .grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
-  figure { margin: 0; position: sticky; top: 100px; }
-  figure img { width: 100%; height: auto; display: block; filter: grayscale(.15) contrast(1.05); }
-  .body { font-size: 1.15rem; color: #CFCCC6; margin: 0 0 22px; }
-  .edu { list-style: none; padding: 0; margin: 44px 0 0; }
-  .edu li { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
-  .edu span { font: 12px var(--mono); color: var(--mute); padding-top: 4px; }
-  .edu strong { display: block; font-weight: 500; }
-  .edu em { font-style: normal; color: var(--mute); font-size: .95rem; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 120px; border-top: 1px solid var(--line); }
-  .stat { padding: 36px 28px 0 0; }
-  .stat b { display: block; font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; color: var(--accent); }
-  .stat span { font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 56px; } figure { position: static; } .stats { grid-template-columns: 1fr; } .edu li { grid-template-columns: 1fr; gap: 4px; } }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4.5rem; }
+  .lead { font-size: 1.1875rem; line-height: 1.55; max-width: 62ch; margin: 0 0 1.25rem; }
+  h3 { font-size: 1rem; margin-bottom: 1rem; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tags li { background: #fff; border: 1px solid var(--hair); border-radius: 980px; padding: .35rem .8rem; font-size: .875rem; }
+  .edu-h { margin-top: 2.5rem; }
+  .edu { list-style: none; padding: 0; margin: 0; }
+  .edu li { display: grid; padding: .9rem 0; border-top: 1px solid var(--hair); font-size: .95rem; }
+  .edu strong { font-weight: 600; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; gap: 3rem; } }
 </style>
-<script>
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const el = e.target, end = +el.dataset.count; io.unobserve(el);
-    if (still) { el.textContent = end; return; }
-    const t0 = performance.now();
-    const tick = (t) => { const k = Math.min((t - t0) / 1600, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }), { threshold: 0.6 });
-  document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
-</script>

@@ -9,11 +9,6 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
-    "astro": "^7.5.2",
-    "d3-geo": "^3.1.2",
-    "topojson-client": "^3.1.0",
-    "world-atlas": "^2.0.2"
+    "astro": "^7.5.2"
   }
 }

@@ -2,79 +2,45 @@
 import { person } from "../data/site.js";
 ---
 <section class="hero" id="top">
-  <canvas id="dots" aria-hidden="true"></canvas>
-  <h1 class="sr">{person.name}</h1>
-  <div class="meta">
-    <p class="role"><span class="pulse"></span>Physician-epidemiologist · Yale School of Public Health</p>
-    <p class="tag">{person.tagline}</p>
+  <div class="wrap grid">
+    <div class="text">
+      <h1>{person.name}, {person.credentials}</h1>
+      <p class="title">{person.tagline}</p>
+      <p class="aff muted">{person.affiliation}</p>
+      <div class="actions">
+        <a class="btn" href="#publications">View publications</a>
+        <a class="link" href={person.links.email}>Get in touch</a>
+      </div>
+      <ul class="ids">
+        <li><a href={person.links.orcid}>ORCID</a></li>
+        <li><a href={person.links.linkedin}>LinkedIn</a></li>
+        <li><a href={person.links.github}>GitHub</a></li>
+      </ul>
+    </div>
+    <figure class="photo"><img src="/img/headshot.jpg" alt="Portrait of Edson J. Ascencio" width="846" height="900" fetchpriority="high" /></figure>
   </div>
-  <div class="hint">SCROLL</div>
 </section>
 <style>
-  .hero { height: 100svh; min-height: 560px; padding: 0; overflow: hidden; }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .meta { position: absolute; left: 28px; right: 28px; bottom: 84px; display: flex; justify-content: space-between; align-items: end; gap: 32px; pointer-events: none; }
-  .role { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); display: flex; align-items: center; gap: 12px; margin: 0; }
-  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: p 2s infinite; }
-  @keyframes p { 70% { box-shadow: 0 0 0 10px transparent; } }
-  .tag { max-width: 30ch; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.4; margin: 0; text-align: right; }
-  .hint { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); font: 500 11px var(--mono); letter-spacing: .3em; color: var(--dim); }
-  @media (max-width: 760px) { .meta { flex-direction: column; align-items: start; } .tag { text-align: left; } }
-  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  .hero { padding: 5rem 0 6rem; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: center; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: .98; letter-spacing: -0.035em; }
+  .title { font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.3; letter-spacing: -0.01em; margin: 1.5rem 0 .75rem; max-width: 26ch; }
+  .aff { margin: 0; font-size: 1rem; }
+  .actions { display: flex; align-items: center; gap: 1.5rem; margin-top: 2.25rem; }
+  .btn { background: var(--blue); color: #fff; padding: .75rem 1.35rem; border-radius: 980px; font-size: 1rem; transition: background-color .2s ease, transform .16s var(--ease-out); }
+  .btn:hover { background: #0071E3; text-decoration: none; }
+  .btn:active { transform: scale(.97); }
+  .link { font-size: 1rem; }
+  .ids { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; gap: 1.25rem; font-size: .9rem; }
+  .ids a { color: var(--ink2); }
+  .ids a:hover { color: var(--ink); }
+  .photo { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--band); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+  .text > *, .photo { animation: enter .7s var(--ease-out) both; }
+  .text > :nth-child(2) { animation-delay: 60ms; } .text > :nth-child(3) { animation-delay: 120ms; }
+  .text > :nth-child(4) { animation-delay: 180ms; } .text > :nth-child(5) { animation-delay: 240ms; }
+  .photo { animation-delay: 100ms; }
+  @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) { .text > *, .photo { animation: fade .3s ease both; } @keyframes fade { from { opacity: 0; } } }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; gap: 2.5rem; } .hero { padding-top: 3rem; } .photo { max-width: 420px; } }
 </style>
-<script>
-  const c = document.getElementById("dots");
-  const ctx = c.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const accent = () => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-  let W, H, gap, pts = [], grid = [], mouse = { x: -9999, y: -9999 };
-  const build = async () => {
-    await document.fonts.load('600 200px "Geist Variable"');
-    const r = Math.min(devicePixelRatio || 1, 2);
-    W = c.clientWidth; H = c.clientHeight; c.width = W * r; c.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
-    const narrow = W < 760;
-    gap = narrow ? 5 : W < 1200 ? 7 : 8;
-    const lines = narrow ? ["Edson", "Ascencio"] : ["Edson Ascencio"];
-    const off = document.createElement("canvas"); off.width = W; off.height = H;
-    const o = off.getContext("2d");
-    let size = narrow ? W * 0.27 : W * 0.135;
-    o.font = `600 ${size}px "Geist Variable"`;
-    const widest = Math.max(...lines.map((l) => o.measureText(l).width));
-    size *= Math.min(1, (W * 0.9) / widest);
-    o.font = `600 ${size}px "Geist Variable"`; o.textAlign = "center"; o.textBaseline = "middle"; o.fillStyle = "#fff";
-    const lh = size * 0.95, y0 = H * 0.46 - ((lines.length - 1) * lh) / 2;
-    lines.forEach((l, i) => o.fillText(l, W / 2, y0 + i * lh));
-    const img = o.getImageData(0, 0, W, H).data;
-    const prev = pts; pts = [];
-    for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap) {
-      if (img[(y * W + x) * 4 + 3] > 128) {
-        const p = prev[pts.length];
-        pts.push({ tx: x, ty: y, x: p ? p.x : Math.random() * W, y: p ? p.y : Math.random() * H, vx: 0, vy: 0, hot: Math.random() < 0.035 });
-      }
-    }
-    grid = [];
-    for (let y = gap * 3; y < H; y += gap * 4) for (let x = gap * 3; x < W; x += gap * 4) grid.push([x, y]);
-    if (still) { pts.forEach((p) => { p.x = p.tx; p.y = p.ty; }); draw(); }
-  };
-  const draw = () => {
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "rgba(242,240,235,0.07)";
-    for (const [x, y] of grid) ctx.fillRect(x, y, 1.2, 1.2);
-    const rad = gap * 0.36, acc = accent();
-    for (const p of pts) {
-      if (!still) {
-        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < 9000) { const f = (9000 - d2) / 9000 * 2.4; const d = Math.sqrt(d2) || 1; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
-        p.vx += (p.tx - p.x) * 0.045; p.vy += (p.ty - p.y) * 0.045; p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy;
-      }
-      ctx.fillStyle = p.hot ? acc : "#F2F0EB";
-      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, 6.283); ctx.fill();
-    }
-  };
-  const loop = () => { draw(); requestAnimationFrame(loop); };
-  c.addEventListener("pointermove", (e) => { const b = c.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
-  c.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
-  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(build, 200); });
-  build().then(() => { if (!still) loop(); });
-</script>
