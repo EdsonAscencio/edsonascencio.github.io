@@ -61,7 +61,7 @@ export const honors = [
 export const talks = [
   { year: 2025, kind: "Panel", title: "Urban environments and urban policy in Latin America (SALURBAL)", venue: "CityMove community of practice, UNALM, Lima" },
   { year: 2025, kind: "Oral", title: "Temporal dynamics of dengue transmission and the indirect impact of a malaria control program in the Peruvian Amazon", venue: "GHES Research-in-Progress meeting, Yale", url: "https://medicine.yale.edu/yigh/ghes/" },
-  { year: 2024, kind: "Oral", title: "Rethinking spatial units for malaria prediction: watershed-based boundaries in the Amazon", venue: "ASTMH Annual Meeting, Chicago", url: "https://www.astmh.org" },
-  { year: 2024, kind: "Poster", title: "Zika and chikungunya force of infection and seroepidemiology in rural villages of the Peruvian Amazon", venue: "ASTMH Annual Meeting, Chicago", url: "https://www.astmh.org" },
+  { year: 2024, kind: "Oral", title: "Rethinking spatial units for malaria prediction: watershed-based boundaries in the Amazon", venue: "ASTMH Annual Meeting, New Orleans", url: "https://www.astmh.org" },
+  { year: 2024, kind: "Poster", title: "Zika and chikungunya force of infection and seroepidemiology in rural villages of the Peruvian Amazon", venue: "ASTMH Annual Meeting, New Orleans", url: "https://www.astmh.org" },
   { year: 2023, kind: "Oral", title: "Dengue seroepidemiology related to deforestation rates in Peruvian Amazon rural villages", venue: "ASTMH Annual Meeting, Chicago", url: "https://www.astmh.org" },
 ];
