@@ -1,6 +1,7 @@
 ---
 import pubs from "../data/publications.json";
 import { person } from "../data/site.js";
+import Opener from "./Opener.astro";
 const rules = [
   ["Arboviruses", /dengue|zika|chikungunya|arbovir|alphavir|flavivir/i],
   ["Malaria", /malaria|plasmodium/i],
@@ -18,9 +19,9 @@ const stats = [
   [years.length, "years with publications"],
 ];
 ---
-<section id="publications">
+<Opener id="publications" img="river" pos="50% 60%" alt="Aerial view of a river and flooded forest in Loreto, Peru" title="Publications" text="Peer-reviewed articles, listed from ORCID and filterable by year and topic." />
+<section class="after">
   <div class="wrap">
-    <h2>Publications</h2>
     <dl class="stats">{stats.map(([n, l]) => <div><dt class="num">{n}</dt><dd>{l}</dd></div>)}</dl>
     <div class="filters">
       <label>Year

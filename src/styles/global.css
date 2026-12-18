@@ -22,3 +22,4 @@ section { padding: 6rem 0; }
 .muted { color: var(--ink2); }
 .num { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+section.after { padding-top: 4rem; }
