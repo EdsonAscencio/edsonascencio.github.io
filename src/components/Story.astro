@@ -8,11 +8,12 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
       {imgs.map((m, i) => (
         <figure class={i === 0 ? "on" : ""}>
           {m.video
-            ? <video src={m.video} poster={m.src} muted loop playsinline preload="none" aria-label={m.alt} style={`object-position:${m.pos ?? "50% 50%"}`}></video>
+            ? <video src={m.video} poster={m.src} muted loop playsinline preload={i === 0 ? "metadata" : "none"} aria-label={m.alt} style={`object-position:${m.pos ?? "50% 50%"}`}></video>
             : <img src={m.src} srcset={m.set} sizes="100vw" alt={m.alt} loading={i === 0 ? "eager" : "lazy"} style={`object-position:${m.pos ?? "50% 50%"}`} />}
         </figure>
       ))}
       <div class="shade"></div>
+      <div class="topshade"></div>
       <p class="cap glass dark" data-cap>{imgs[0].cap}</p>
     </div>
     <div class="intro">
@@ -42,14 +43,15 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
   figure :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.14 - .1 * var(--p) + var(--z, 0))); transition: transform 1.6s var(--ease-out); }
   figure:not(.on) :is(img, video) { --z: .06; }
   .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.08) 60%); opacity: calc(1 - var(--p)); }
+  .topshade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.38), rgba(0,0,0,0) 26%); opacity: var(--p); pointer-events: none; }
   .cap { position: absolute; bottom: calc(5vh + 14px); margin: 0; padding: .45rem .85rem; border-radius: 999px; font-size: .8rem; color: #fff; opacity: calc(var(--p) * 4 - 3); pointer-events: auto; }
   .right .cap { left: calc(var(--half) + 14px); }
   .left .cap { left: calc(var(--gap) + 14px); }
   .cap:empty { display: none; }
-  .intro { position: absolute; left: 0; right: 0; bottom: 11vh; color: #fff; opacity: calc(1 - var(--p) * 1.8); transform: translate3d(0, calc(var(--p) * -70px), 0); }
-  .intro h2 { color: #fff; font-size: clamp(3rem, 8vw, 6.5rem); letter-spacing: -0.045em; line-height: .98; margin: 0 0 1.1rem; }
+  .intro { position: absolute; left: 0; right: 0; bottom: 11vh; color: #fff; z-index: 2; }
+  .intro h2 { color: #fff; font-size: clamp(3rem, 8vw, 6.5rem); letter-spacing: -0.045em; line-height: .98; margin: 0 0 1.1rem; transform-origin: 0 0; transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(var(--ts, 1)); text-shadow: 0 2px 24px rgba(0,0,0,.28); will-change: transform; }
   .ln { display: block; opacity: var(--lo, 1); transform: translate3d(0, var(--ly, 0px), 0); }
-  .intro p { margin: 0; max-width: 40ch; font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.4; color: rgba(255,255,255,.92); }
+  .intro p { opacity: calc(1 - var(--p) * 1.8); transform: translate3d(0, calc(var(--p) * -70px), 0); margin: 0; max-width: 40ch; font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.4; color: rgba(255,255,255,.92); }
   .veil { display: none; }
   .flow { position: relative; z-index: 1; margin-top: -10vh; padding-bottom: 14vh; }
   .col { width: var(--half); padding-top: 36vh; }
@@ -81,6 +83,9 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
     caps: JSON.parse(s.querySelector(".flow").dataset.caps),
     steps: [...s.querySelectorAll("[data-img]")],
     lines: [...s.querySelectorAll(".ln")],
+    h2: s.querySelector(".intro h2"),
+    stage: s.querySelector(".stage"),
+    geo: null,
     cur: 0,
   }));
   let ticking = false;
@@ -89,10 +94,26 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
     const vh = innerHeight;
     state.forEach((st) => {
       const r = st.s.getBoundingClientRect();
+      const live = st.figs[st.cur].querySelector("video");
+      if (live && !still) { if (r.bottom > 0 && r.top < vh) { if (live.paused) live.play().catch(() => {}); } else if (!live.paused) live.pause(); }
       if (r.bottom < -vh || r.top > vh * 1.5) return;
       const raw = clamp((-r.top - vh * 0.3) / (vh * 0.7));
       const p = still ? (raw > 0.4 ? 1 : 0) : ease(raw);
       st.s.style.setProperty("--p", p.toFixed(4));
+      if (!st.geo) {
+        st.h2.style.transform = "none";
+        const hb = st.h2.getBoundingClientRect(), sb = st.stage.getBoundingClientRect();
+        st.h2.style.transform = "";
+        const mob = innerWidth <= 820;
+        const right = st.s.classList.contains("right");
+        const fx = mob ? 12 : right ? innerWidth * 0.5 : innerWidth * 0.03;
+        const fy = mob ? 108 : 76;
+        const fs = parseFloat(getComputedStyle(st.h2).fontSize);
+        st.geo = { dx: fx + (mob ? 18 : 28) - (hb.left - sb.left), dy: fy + (mob ? 14 : 24) - (hb.top - sb.top), k: 1 - (mob ? 28 : 40) / fs };
+      }
+      st.h2.style.setProperty("--tx", `${(st.geo.dx * p).toFixed(1)}px`);
+      st.h2.style.setProperty("--ty", `${(st.geo.dy * p).toFixed(1)}px`);
+      st.h2.style.setProperty("--ts", (1 - st.geo.k * p).toFixed(4));
       const enter = clamp((vh - r.top) / vh);
       st.lines.forEach((ln, k) => {
         const t = still ? 1 : ease(clamp((enter - 0.2 - k * 0.12) / 0.45));
@@ -121,6 +142,6 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
     });
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener("resize", update);
+  addEventListener("resize", () => { state.forEach((st) => { st.geo = null; }); update(); });
   update();
 </script>
