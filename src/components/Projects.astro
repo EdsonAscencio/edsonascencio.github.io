@@ -1,79 +1,23 @@
 ---
 import { projects } from "../data/site.js";
-const shots = [
-  { src: "/img/p/team", cap: "Field team, Peruvian Amazon.", alt: "Field team in project vests standing by a river", pos: "50% 40%" },
-  { src: "/img/p/salurbal", cap: "SALURBAL group meeting, Mexico.", alt: "Group photo of the SALURBAL team in front of a historic building", pos: "50% 75%" },
-  { src: "/img/p/canopy", cap: "Amazon rainforest canopy.", alt: "Aerial view of dense rainforest canopy", pos: "50% 50%" },
-  { src: "/img/field_llanchama", cap: "Community visit in Llanchama, Loreto.", alt: "Edson Ascencio talking with two residents of Llanchama, Loreto, during a community visit", pos: "30% 60%", single: true },
-  { src: "/img/p/riverisle", cap: "River and forest, Amazon basin.", alt: "Rainforest island on a wide Amazon river", pos: "55% 50%" },
+import Story from "./Story.astro";
+const p = (n, alt, cap, pos) => ({ src: `/img/p/${n}_1800.jpg`, set: `/img/p/${n}_900.jpg 900w, /img/p/${n}_1800.jpg 1800w`, alt, cap, pos });
+const imgs = [
+  { src: "/img/aerial/village_2200.jpg", set: "/img/aerial/village_1200.jpg 1200w, /img/aerial/village_2200.jpg 2200w", alt: "Aerial view of a river community in Loreto with a covered walkway over flooded ground", cap: "River community, Loreto", pos: "50% 45%" },
+  p("team", "Field team in project vests standing by a river", "Field team, Peruvian Amazon", "50% 40%"),
+  p("salurbal", "Group photo of the SALURBAL team in front of a historic building", "SALURBAL group meeting, Mexico", "50% 75%"),
+  p("riverisle", "Rainforest island on a wide Amazon river", "River and forest, Amazon basin", "55% 50%"),
+  { src: "/img/field_llanchama.jpg", alt: "Edson Ascencio talking with two residents of Llanchama, Loreto, during a community visit", cap: "Community visit in Llanchama, Loreto", pos: "30% 60%" },
+  p("canopy", "Aerial view of dense rainforest canopy", "Amazon rainforest canopy"),
 ];
-import Opener from "./Opener.astro";
 ---
-<Opener id="projects" img="village" pos="50% 45%" alt="Aerial view of a river community in Loreto with a covered walkway over flooded ground" title="Projects" text="Research projects in Peru and Latin America, with their funders and roles." />
-<section class="band after">
-  <div class="wrap">
-    <div class="grid">
-      <figure class="photo" data-stack>
-        <div class="stack">
-          {shots.map((x, i) => (
-            <img class={i === 0 ? "on" : ""} src={x.single ? `${x.src}.jpg` : `${x.src}_900.jpg`} srcset={x.single ? undefined : `${x.src}_900.jpg 900w, ${x.src}_1800.jpg 1800w`} sizes="(max-width: 820px) 100vw, 40vw" alt={x.alt} loading="lazy" style={`object-position:${x.pos}`} />
-          ))}
-        </div>
-        <figcaption class="muted" data-cap>{shots[0].cap}</figcaption>
-      </figure>
-      <ol class="list" data-caps={JSON.stringify(shots.map((x) => x.cap))}>
-        {projects.map((p) => (
-          <li>
-            <h3>{p.name}</h3>
-            <p class="meta muted"><span>{p.role}</span><span>{p.funder}</span><span class="num">{p.years}</span></p>
-            <p class="desc">{p.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </div>
-</section>
-<style>
-  .grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
-  .photo { margin: 0 -4rem 0 0; position: sticky; top: 84px; z-index: 0; }
-  .stack { position: relative; aspect-ratio: 4 / 5; border-radius: 22px 0 0 22px; overflow: hidden; -webkit-mask-image: linear-gradient(to right, #000 45%, rgba(0,0,0,.6) 70%, transparent 100%); mask-image: linear-gradient(to right, #000 45%, rgba(0,0,0,.6) 70%, transparent 100%); }
-  .stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s ease, transform 1.4s var(--ease-out); }
-  .stack img.on { opacity: 1; transform: none; }
-  .list li { transition: opacity .4s ease; }
-  .list.live li:not(.cur) { opacity: .45; }
-  figcaption { font-size: .85rem; margin-top: .75rem; }
-  .list { position: relative; z-index: 1; }
-  .list { list-style: none; padding: 0; margin: 0; }
-  .list li { padding: 1.5rem 0; border-top: 1px solid var(--hair); }
-  .list li:first-child { border-top: 0; padding-top: 0; }
-  .meta { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: .875rem; margin: .4rem 0 .6rem; }
-  .meta span:first-child { color: var(--green); font-weight: 500; }
-  .desc { margin: 0; max-width: 60ch; }
-  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; gap: 2.5rem; } .photo { position: static; max-width: 460px; margin: 0; } .list.live li:not(.cur) { opacity: 1; } .stack { border-radius: 22px 22px 0 0; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); } }
-</style>
-<script>
-  const fig = document.querySelector("[data-stack]");
-  const imgs = [...fig.querySelectorAll(".stack img")];
-  const cap = fig.querySelector("[data-cap]");
-  const list = document.querySelector("[data-caps]");
-  const caps = JSON.parse(list.dataset.caps);
-  const items = [...list.children];
-  let cur = -1;
-  const set = (i) => {
-    if (i === cur) return; cur = i;
-    imgs.forEach((im, k) => { im.classList.toggle("on", k === i); if (k === i) im.loading = "eager"; });
-    items.forEach((li, k) => li.classList.toggle("cur", k === i));
-    cap.textContent = caps[i];
-  };
-  list.classList.add("live");
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const mid = innerHeight * 0.45;
-    let best = 0, bd = Infinity;
-    items.forEach((li, k) => { const r = li.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = k; } });
-    set(best);
-  };
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
-</script>
+<Story id="projects" side="left" title="Projects" lede="Research projects in Peru and Latin America, with their funders and roles." imgs={imgs}>
+  {projects.map((x, i) => (
+    <article class="step" data-img={i + 1}>
+      <p class="kicker" data-scrub><span class="num">{x.years}</span></p>
+      <h3 class="big" data-scrub>{x.name}</h3>
+      <p class="meta" data-scrub><span class="role">{x.role}</span><span class="muted">{x.funder}</span></p>
+      <p class="body" data-scrub>{x.text}</p>
+    </article>
+  ))}
+</Story>

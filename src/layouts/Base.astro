@@ -32,10 +32,29 @@ const { title, description } = Astro.props;
       }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
       const groups = new Map();
       document.querySelectorAll("main section:not(.hero) :is(h2, h3, p, figure, dl > div, ul > li, ol > li)").forEach((el) => {
-        if (el.closest("#pl, .over, .opener, .ids") || el.closest(".rv")) return;
+        if (el.closest("#pl, .over, .stage, .ids, [data-scrub]") || el.closest(".rv")) return;
         const k = el.parentElement; const i = groups.get(k) ?? 0; groups.set(k, i + 1);
         el.classList.add("rv"); el.style.setProperty("--d", `${Math.min(i, 6) * 60}ms`); io.observe(el);
       });
+      const scrub = [...document.querySelectorAll("[data-scrub]")];
+      let sticking = false;
+      const scrubUpdate = () => {
+        sticking = false;
+        const vh = innerHeight;
+        scrub.forEach((el) => {
+          const top = el.getBoundingClientRect().top;
+          if (top > vh * 1.1 || top < -vh) return;
+          const t = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.96 - top) / (vh * 0.3)));
+          const e = 1 - Math.pow(1 - t, 3);
+          el.style.opacity = e.toFixed(3);
+          el.style.transform = e === 1 ? "" : `translate3d(0, ${(36 * (1 - e)).toFixed(1)}px, 0)`;
+        });
+      };
+      if (scrub.length) {
+        addEventListener("scroll", () => { if (!sticking) { sticking = true; requestAnimationFrame(scrubUpdate); } }, { passive: true });
+        addEventListener("resize", scrubUpdate);
+        scrubUpdate();
+      }
       if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
         addEventListener("pointermove", (ev) => {
           const g = ev.target.closest && ev.target.closest(".glass"); if (!g) return;
