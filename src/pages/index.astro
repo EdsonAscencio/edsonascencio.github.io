@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Statement from "../components/Statement.astro";
+import About from "../components/About.astro";
+import Research from "../components/Research.astro";
+import Field from "../components/Field.astro";
+import MapSection from "../components/MapSection.astro";
+import Publications from "../components/Publications.astro";
+import Talks from "../components/Talks.astro";
+import Contact from "../components/Contact.astro";
+import AccentPicker from "../components/AccentPicker.astro";
+import { person } from "../data/site.js";
+---
+<Base title={`${person.name} | Climate and infectious disease epidemiology`} description={person.tagline}>
+  <Nav />
+  <main>
+    <Hero /><Statement /><About /><Research /><Field /><MapSection /><Publications /><Talks /><Contact />
+  </main>
+  <AccentPicker />
+</Base>

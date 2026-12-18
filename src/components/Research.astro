@@ -1,0 +1,65 @@
+---
+import { research } from "../data/site.js";
+---
+<section id="research" class="hscroll">
+  <div class="pin">
+    <div class="wrap head">
+      <p class="label"><b>02</b> Research</p>
+      <h2>Four questions,<br />one region.</h2>
+    </div>
+    <div class="track" id="track">
+      {research.map((r, i) => (
+        <article class={`card m-${i}`}>
+          <div class="motif" aria-hidden="true">{Array.from({ length: 48 }, (_, k) => <i style={`--k:${k}`}></i>)}</div>
+          <span class="n">0{i + 1}</span>
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+          <ul>{r.tags.map((t) => <li>{t}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <div class="wrap bar"><span id="prog"></span></div>
+  </div>
+</section>
+<style>
+  .hscroll { padding: 0; height: 360vh; }
+  .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 48px; }
+  .head h2 { max-width: 14ch; }
+  .track { display: flex; gap: 24px; padding-left: max(28px, calc((100vw - var(--wrap)) / 2 + 28px)); will-change: transform; }
+  .card { flex: 0 0 min(440px, 82vw); height: min(440px, 52vh); border: 1px solid var(--line); border-radius: 28px; padding: 32px; background: var(--bg2); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; transition: border-color .4s; }
+  .card:hover { border-color: var(--accent); }
+  .motif { position: absolute; top: 28px; right: 28px; display: grid; grid-template-columns: repeat(8, 10px); gap: 10px; opacity: .9; }
+  .motif i { width: 4px; height: 4px; border-radius: 50%; background: var(--dim); animation: blink 3.2s infinite; animation-delay: calc(var(--k) * 70ms); }
+  .m-1 .motif i { animation-delay: calc(var(--k) * -40ms); }
+  .m-2 .motif i { animation-delay: calc(mod(var(--k), 8) * 160ms); }
+  .m-3 .motif i { animation-delay: calc(var(--k) * 23ms * var(--k) / 10); }
+  @keyframes blink { 0%, 70%, 100% { background: var(--dim); transform: scale(1); } 20% { background: var(--accent); transform: scale(1.6); } }
+  .n { font: 13px var(--mono); color: var(--accent); }
+  h3 { font-size: 2rem; margin: 12px 0 14px; }
+  p { color: #BDBAB4; margin: 0; }
+  ul { list-style: none; padding: 0; margin: 22px 0 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  li { font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); }
+  .bar { height: 1px; background: var(--line); position: relative; width: 100%; }
+  .bar span { position: absolute; left: 28px; top: 0; height: 1px; background: var(--accent); width: 0; }
+  @media (max-width: 860px), (prefers-reduced-motion: reduce) {
+    .hscroll { height: auto; padding: 120px 0; }
+    .pin { position: static; height: auto; }
+    .track { flex-direction: column; padding: 0 28px; transform: none !important; }
+    .card { flex: none; width: 100%; height: auto; min-height: 340px; }
+    .bar { display: none; }
+    .motif i { animation: none; }
+  }
+</style>
+<script>
+  const sec = document.getElementById("research"), track = document.getElementById("track"), prog = document.getElementById("prog");
+  const mq = matchMedia("(max-width: 860px), (prefers-reduced-motion: reduce)");
+  const run = () => {
+    if (mq.matches) return;
+    const r = sec.getBoundingClientRect();
+    const k = Math.min(Math.max(-r.top / (r.height - innerHeight), 0), 1);
+    const max = track.scrollWidth - innerWidth + 56;
+    track.style.transform = `translateX(${-k * Math.max(max, 0)}px)`;
+    prog.style.width = `calc(${k * 100}% - 56px * ${k})`;
+  };
+  run(); addEventListener("scroll", run, { passive: true }); addEventListener("resize", run);
+</script>

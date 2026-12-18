@@ -1,0 +1,28 @@
+---
+const text = "Clinical training showed me the limits of treating one patient at a time. Now I study how heat, rain and growing cities decide where dengue and malaria arrive next, so health systems can act before an outbreak peaks.";
+const words = text.split(" ");
+---
+<section class="statement" id="about-intro">
+  <div class="wrap">
+    <p class="label"><b>●</b> Why</p>
+    <p class="big" id="lit">{words.map((w) => <span>{w} </span>)}</p>
+  </div>
+</section>
+<style>
+  .statement { padding: 180px 0 120px; }
+  .big { font-size: clamp(1.9rem, 4.4vw, 3.8rem); line-height: 1.16; letter-spacing: -0.025em; font-weight: 500; margin: 0; max-width: 22ch; }
+  .big span { color: var(--dim); transition: color .35s; }
+  .big span.on { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .big span { color: var(--text); } }
+</style>
+<script>
+  const el = document.getElementById("lit"), spans = [...el.querySelectorAll("span")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const run = () => {
+    const r = el.getBoundingClientRect();
+    const k = Math.min(Math.max((innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35), 0), 1);
+    const n = Math.round(k * spans.length);
+    spans.forEach((s, i) => s.classList.toggle("on", i < n));
+  };
+  if (!still) { run(); addEventListener("scroll", run, { passive: true }); }
+</script>

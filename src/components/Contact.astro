@@ -1,0 +1,26 @@
+---
+import { person } from "../data/site.js";
+const links = [["ORCID", person.links.orcid], ["LinkedIn", person.links.linkedin], ["GitHub", person.links.github]];
+---
+<section id="contact">
+  <div class="wrap">
+    <p class="label reveal"><b>07</b> Contact</p>
+    <a class="huge reveal" href={person.links.email}>Let's talk<span>↗</span></a>
+    <p class="sub reveal">Climate, cities or arboviruses in Latin America: write to <a href={person.links.email}>edson.ascencio@upch.pe</a></p>
+    <div class="links reveal">{links.map(([l, h]) => <a href={h}>{l} ↗</a>)}</div>
+  </div>
+  <footer class="wrap"><img src="/brand/mark.svg" alt="" width="24" height="24" /><span>© {new Date().getFullYear()} EDSON J. ASCENCIO</span><span>LIMA · NEW HAVEN</span></footer>
+</section>
+<style>
+  #contact { padding-bottom: 40px; }
+  .huge { display: inline-flex; align-items: flex-start; gap: 18px; font-size: clamp(4rem, 15vw, 14rem); font-weight: 500; letter-spacing: -0.06em; line-height: .95; text-decoration: none; transition: color .35s; }
+  .huge span { font-size: .35em; color: var(--accent); transition: transform .4s; margin-top: .2em; }
+  .huge:hover { color: var(--accent); } .huge:hover span { transform: translate(8px, -8px); }
+  .sub { color: var(--mute); font-size: 1.15rem; margin: 32px 0 0; }
+  .sub a { color: var(--text); }
+  .links { display: flex; gap: 32px; margin-top: 40px; font: 13px var(--mono); letter-spacing: .08em; }
+  .links a { text-decoration: none; color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: 4px; transition: color .25s, border-color .25s; }
+  .links a:hover { color: var(--accent); border-color: var(--accent); }
+  footer { display: flex; gap: 16px; align-items: center; margin-top: 160px; padding-top: 24px; border-top: 1px solid var(--line); font: 11px var(--mono); letter-spacing: .14em; color: var(--mute); }
+  footer span:last-child { margin-left: auto; }
+</style>

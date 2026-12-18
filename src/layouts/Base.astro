@@ -1,0 +1,30 @@
+---
+import "../styles/global.css";
+const { title, description } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/img/headshot.jpg" />
+    <meta name="theme-color" content="#0A0A0C" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      const a = localStorage.getItem("accent"); if (a) document.documentElement.dataset.accent = a;
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal, .clip").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

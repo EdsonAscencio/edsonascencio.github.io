@@ -1,0 +1,52 @@
+---
+import pubs from "../data/publications.json";
+import { person } from "../data/site.js";
+const years = [...new Set(pubs.works.map((w) => w.year))].sort((a, b) => b - a);
+---
+<section id="publications">
+  <div class="wrap">
+    <p class="label reveal"><b>05</b> Publications</p>
+    <h2 class="reveal">Papers</h2>
+    <div class="filters" role="group" aria-label="Filter by year">
+      <button class="on" data-y="all">All</button>
+      {years.map((y) => <button data-y={y}>{y}</button>)}
+    </div>
+    <ul class="pubs">
+      {pubs.works.map((w) => (
+        <li data-y={w.year} class="reveal">
+          <a href={w.url ?? person.links.orcid} target="_blank" rel="noopener">
+            <span class="yr">{w.year}</span>
+            <span class="t">{w.title}<em>{w.journal}</em></span>
+            <span class="go">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="more" href={person.links.orcid}>Full record on ORCID ↗</a>
+  </div>
+</section>
+<style>
+  h2 { font-size: clamp(3rem, 10vw, 9rem); letter-spacing: -0.05em; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 48px 0 28px; }
+  .filters button { all: unset; cursor: pointer; font: 12px var(--mono); letter-spacing: .08em; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--mute); transition: all .25s; }
+  .filters button.on, .filters button:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pubs { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--line); }
+  .pubs li[hidden] { display: none; }
+  .pubs a { display: grid; grid-template-columns: 90px 1fr 40px; gap: 24px; align-items: baseline; padding: 28px 0; border-top: 1px solid var(--line); text-decoration: none; transition: padding .35s, color .3s; }
+  .yr { font: 13px var(--mono); color: var(--mute); }
+  .t { font-size: clamp(1.1rem, 1.8vw, 1.45rem); line-height: 1.3; letter-spacing: -0.01em; }
+  .t em { display: block; font: 12px var(--mono); font-style: normal; letter-spacing: .06em; color: var(--mute); margin-top: 8px; text-transform: uppercase; }
+  .go { font-size: 1.4rem; color: var(--dim); transition: transform .35s, color .3s; }
+  .pubs a:hover { padding-left: 18px; }
+  .pubs a:hover .t { color: var(--accent); }
+  .pubs a:hover .go { color: var(--accent); transform: translate(4px, -4px); }
+  .more { display: inline-block; margin-top: 36px; font: 13px var(--mono); letter-spacing: .08em; color: var(--accent); text-decoration: none; }
+  @media (max-width: 600px) { .pubs a { grid-template-columns: 1fr; gap: 6px; } .go { display: none; } }
+</style>
+<script>
+  const btns = document.querySelectorAll("#publications .filters button");
+  btns.forEach((b) => b.addEventListener("click", () => {
+    btns.forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#publications .pubs li").forEach((li) => { li.hidden = b.dataset.y !== "all" && li.dataset.y !== b.dataset.y; });
+  }));
+</script>

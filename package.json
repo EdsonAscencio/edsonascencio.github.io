@@ -1,0 +1,19 @@
+{
+  "name": "edsonascencio-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "orcid": "node scripts/fetch_orcid.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/fetch_orcid.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "astro": "^7.5.2",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
