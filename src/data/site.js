@@ -9,7 +9,7 @@ export const person = {
     orcid: "https://orcid.org/0000-0002-8340-9236",
     linkedin: "https://www.linkedin.com/in/edson-j-ascencio/",
     github: "https://github.com/EdsonAscencio",
-    email: "mailto:edson.ascencio@upch.pe",
+    email: "mailto:edson.ascencio@yale.edu",
   },
 };
 
