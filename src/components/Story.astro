@@ -6,7 +6,7 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
     <div class="veil"></div>
     <div class="frame">
       {imgs.map((m, i) => (
-        <figure class={i === 0 ? "on" : ""}>
+        <figure class={i === 0 ? "on" : ""} data-living={m.living}>
           {m.video
             ? <video src={m.video} poster={m.src} muted loop playsinline preload={i === 0 ? "metadata" : "none"} aria-label={m.alt} style={`object-position:${m.pos ?? "50% 50%"}`}></video>
             : <img src={m.src} srcset={m.set} sizes="100vw" alt={m.alt} loading={i === 0 ? "eager" : "lazy"} style={`object-position:${m.pos ?? "50% 50%"}`} />}
@@ -29,7 +29,7 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
   </div>
 </section>
 <style>
-  .story { position: relative; --p: 0; --navh: 76px; --gap: 3vw; --half: 50vw; }
+  .story { position: relative; overflow-x: clip; --p: 0; --navh: 88px; --gap: 3vw; --half: 50vw; }
   .band { background: var(--band); }
   .stage { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; z-index: 0; pointer-events: none; }
   .frame { position: absolute; inset: 0; background: #111; will-change: clip-path; }
@@ -41,8 +41,10 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
   .left figure:first-child { top: calc(var(--p) * var(--navh)); right: calc(var(--p) * var(--half)); bottom: calc(var(--p) * 5vh); left: calc(var(--p) * var(--gap)); }
   .right figure + figure { left: var(--half); right: var(--gap); top: var(--navh); bottom: 5vh; }
   .left figure + figure { left: var(--gap); right: var(--half); top: var(--navh); bottom: 5vh; }
-  figure :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.14 - .1 * var(--p) + var(--z, 0))); transition: transform 1.6s var(--ease-out); }
+  figure :is(img, video), figure[data-living] :global(canvas) { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.14 - .1 * var(--p) + var(--z, 0))); transition: transform 1.6s var(--ease-out); }
   figure:not(.on) :is(img, video) { --z: .06; }
+  figure[data-living] :global(canvas) { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  figure[data-living] :global(canvas.on) { opacity: 1; }
   .scene { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity .6s ease; background: radial-gradient(120% 80% at 60% 30%, #2c5560 0%, #12303a 52%, #081a22 100%); }
   .scene:global(.live) { visibility: visible; opacity: 1; }
   .scene :global(canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -63,7 +65,7 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
   .right .col { padding-left: max(1.5rem, calc((100vw - 1120px) / 2)); padding-right: 4vw; }
   .left .col { margin-left: var(--half); padding-left: 4vw; padding-right: max(1.5rem, calc((100vw - 1120px) / 2)); }
   @media (max-width: 820px) {
-    .story { --navh: 108px; }
+    .story { --navh: 118px; }
     .right .frame, .left .frame { clip-path: inset(calc(var(--p) * var(--navh)) calc(var(--p) * 12px) calc(var(--p) * 56vh) calc(var(--p) * 12px) round calc(var(--p) * 22px)); }
     .stage { z-index: 2; }
     .veil { display: block; position: absolute; left: 0; right: 0; top: 0; height: calc(44vh + 40px); background: linear-gradient(to bottom, var(--bg, #fff) calc(100% - 40px), transparent); opacity: calc(var(--p) * 3 - 2); }
@@ -113,7 +115,7 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
         const mob = innerWidth <= 820;
         const right = st.s.classList.contains("right");
         const fx = mob ? 12 : right ? innerWidth * 0.5 : innerWidth * 0.03;
-        const fy = mob ? 108 : 76;
+        const fy = mob ? 118 : 88;
         const fs = parseFloat(getComputedStyle(st.h2).fontSize);
         st.geo = { dx: fx + (mob ? 18 : 28) - (hb.left - sb.left), dy: fy + (mob ? 14 : 24) - (hb.top - sb.top), k: 1 - (mob ? 28 : 40) / fs };
       }
@@ -126,7 +128,8 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
         ln.style.setProperty("--lo", t.toFixed(3));
         ln.style.setProperty("--ly", `${(40 * (1 - t)).toFixed(1)}px`);
       });
-      if (p < 0.6 && r.top <= 40) st.s.setAttribute("data-dark", ""); else st.s.removeAttribute("data-dark");
+      const dark = p < 0.6 && r.top <= 40;
+      if (dark !== st.s.hasAttribute("data-dark")) { st.s.toggleAttribute("data-dark", dark); dispatchEvent(new Event("tonechange")); }
       let best = 0, bd = Infinity;
       st.steps.forEach((el) => {
         const b = el.getBoundingClientRect();

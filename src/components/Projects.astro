@@ -3,7 +3,7 @@ import { projects } from "../data/site.js";
 import Story from "./Story.astro";
 const p = (n, alt, cap, pos) => ({ src: `/img/p/${n}_1800.jpg`, set: `/img/p/${n}_900.jpg 900w, /img/p/${n}_1800.jpg 1800w`, alt, cap, pos });
 const imgs = [
-  { src: "/img/aerial/village_2200.jpg", set: "/img/aerial/village_1200.jpg 1200w, /img/aerial/village_2200.jpg 2200w", alt: "Aerial view of a river community in Loreto with a covered walkway over flooded ground", cap: "River community, Loreto", pos: "50% 45%" },
+  { src: "/img/aerial/village_2200.jpg", set: "/img/aerial/village_1200.jpg 1200w, /img/aerial/village_2200.jpg 2200w", alt: "Aerial view of a river community in Loreto with a covered walkway over flooded ground", cap: "River community, Loreto", pos: "50% 45%", living: "/img/aerial/village_motion.webp" },
   p("team", "Field team in project vests standing by a river", "Field team, Peruvian Amazon", "50% 40%"),
   p("salurbal", "Group photo of the SALURBAL team in front of a historic building", "SALURBAL group meeting, Mexico", "50% 75%"),
   p("riverisle", "Rainforest island on a wide Amazon river", "River and forest, Amazon basin", "55% 50%"),
@@ -22,3 +22,8 @@ const imgs = [
     </article>
   ))}
 </Story>
+<script>
+  import { whenNear } from "../scenes/load.js";
+  const figure = document.querySelector("#projects [data-living]");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) whenNear(figure, () => import("../scenes/living.js").then((m) => m.mountLiving(figure)));
+</script>

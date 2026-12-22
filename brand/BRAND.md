@@ -40,12 +40,21 @@ Scroll: hero text lifts and fades, photo shrinks slightly; aerial openers pin wh
 zooms out and the glass card rises; headings, rows and list items reveal on entry; publication
 counters count up once. Reduced motion: no pinning or movement, opacity only.
 
-## 3D drone and layers (2026-12-22)
-Two WebGL scenes (three.js, self-hosted, loaded after the page): the drone in the hero, which
-hovers over the corner of the photo, follows the pointer and flies down beside the reader; and
-Research, Remote sensing, where it scans a drone image of a river community in Loreto that then
-separates into water, vegetation and roof planes. The drone model is built in code
-(`src/scenes/drone.js`) and carries no maker's brand. Water and vegetation come from the colours
-of the photo and the roofs are traced by hand (`scripts/drone_layers.py`): they illustrate the
-method and are not results. Reduced motion shows one still frame; without WebGL 2 or with data
-saving on, the page keeps the photos alone.
+## 3D drone, relief and moving openings (2026-12-22)
+WebGL scenes, self-hosted and loaded after the page.
+- **Drone** (hero and Research, Remote sensing): modelled in Blender by `tools/drone/build_drone.py`
+  (`tools/drone/build.sh WORKDIR PYTHON` rebuilds `public/models/`), with physical materials and
+  baked occlusion. It carries no maker's brand. In the hero it hovers over the corner of the photo,
+  follows the pointer and flies down beside the reader.
+- **Relief of the river community in Loreto** (`src/scenes/scan.js`, `village.js`): the drone scans
+  its own nadir photo, which rises into a 3D model and then separates into water, vegetation and
+  roofs. Water and vegetation come from the colours of the photo, tree heights from its texture
+  (`scripts/drone_layers.py`, `scripts/drone_relief.py`) and roofs are traced by hand; heights and
+  walls are illustrative, not measured, and are not results.
+- **Publications** opens with drone footage of a river (`public/video/river.mp4`).
+- **Projects** opens with the nadir photo set in motion in the browser (`src/scenes/living.js`,
+  map from `scripts/village_motion.py`): water, canopy and a slight hover. It is an animated photo,
+  not footage.
+- **Menu**: 66 px high, 16 px text, near-solid ground; dark over photos, white text, current
+  section filled.
+Reduced motion shows still frames; without WebGL 2 or with data saving on, the photos stay.

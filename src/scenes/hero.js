@@ -1,5 +1,5 @@
 import { Group, MathUtils, PerspectiveCamera, Scene } from "three";
-import { buildDrone } from "./drone.js";
+import { loadDrone } from "./drone.js";
 import { clamp, damp, makeRenderer, runWhileVisible, studioLight } from "./studio.js";
 
 const offsetIn = (el, root) => {
@@ -8,13 +8,14 @@ const offsetIn = (el, root) => {
   return { x, y, w: el.offsetWidth, h: el.offsetHeight };
 };
 
-export function mountHero(section, { still }) {
+export async function mountHero(section, { still }) {
   const host = section.querySelector("[data-drone]"), photo = section.querySelector(".photo");
   const shadow = section.querySelector(".drone-shadow");
+  const drone = await loadDrone();
   const { renderer, fit } = makeRenderer(host);
   const scene = new Scene(), camera = new PerspectiveCamera(20, 1, 1, 60);
   studioLight(renderer, scene);
-  const drone = buildDrone(), rig = new Group(); rig.add(drone.root); scene.add(rig);
+  const rig = new Group(); rig.add(drone.root); scene.add(rig);
 
   const view = { w: 1, h: 1, x: 0, y: 0, size: 1, photo: null };
   const layout = () => {
@@ -23,8 +24,8 @@ export function mountHero(section, { still }) {
     camera.aspect = w / h; camera.position.z = dist;
     camera.fov = MathUtils.radToDeg(2 * Math.atan(h / 200 / dist)); camera.updateProjectionMatrix();
     const f = offsetIn(photo, section);
-    const px = mobile ? f.x + f.w * 0.7 : f.x + f.w * 0.08, py = mobile ? f.y + 4 : f.y + f.h * 0.115;
-    Object.assign(view, { w, h, mobile, photo: f, x: (px - w / 2) / 100, y: (h / 2 - py) / 100, size: mobile ? clamp(w * 0.5, 170, 260) : clamp(w * 0.27, 260, 390) });
+    const px = mobile ? f.x + f.w * 0.7 : f.x + f.w * 0.2, py = mobile ? f.y + 4 : f.y + f.h * 0.12;
+    Object.assign(view, { w, h, mobile, photo: f, x: (px - w / 2) / 100, y: (h / 2 - py) / 100, size: mobile ? clamp(w * 0.56, 190, 290) : clamp(w * 0.335, 300, 460) });
     rig.scale.setScalar(view.size / 480);
   };
 

@@ -6,7 +6,7 @@
   --wrap: 1040px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 1.0625rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 ::selection { background: #CCE0F5; }
 h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }

@@ -6,24 +6,26 @@ const items = [["About", "#about"], ["Research", "#research"], ["Publications", 
   <nav aria-label="Sections">{items.map(([l, h]) => <a href={h}>{l}</a>)}</nav>
 </header>
 <style>
-  .nav { position: fixed; z-index: 50; top: 12px; left: 50%; transform: translateX(-50%); width: min(980px, calc(100% - 24px)); height: 52px; padding: 0 .6rem 0 1.25rem; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; transition: background-color .35s ease, color .35s ease, height .35s var(--ease-out), width .45s var(--ease-out); color: var(--ink); }
-  .nav.small { height: 46px; width: min(860px, calc(100% - 24px)); }
-  .name { color: inherit; font-weight: 600; font-size: .95rem; letter-spacing: -0.01em; white-space: nowrap; }
+  .nav { position: fixed; z-index: 50; top: 12px; left: 50%; transform: translateX(-50%); width: min(1140px, calc(100% - 24px)); height: 66px; padding: 0 .7rem 0 1.6rem; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; transition: background-color .35s ease, color .35s ease, height .35s var(--ease-out), width .45s var(--ease-out); color: var(--ink); --gb: rgba(255,255,255,.86); --gb2: rgba(255,255,255,.72); --gl: rgba(0,0,0,.08); box-shadow: inset 0 1px 0 #fff, 0 12px 34px rgba(0,0,0,.14); }
+  .nav.small { height: 60px; width: min(1060px, calc(100% - 24px)); }
+  .name { color: inherit; font-weight: 650; font-size: 1.1875rem; letter-spacing: -0.015em; white-space: nowrap; }
   .name:hover { text-decoration: none; }
-  nav { display: flex; gap: .15rem; overflow-x: auto; scrollbar-width: none; }
-  nav a { color: inherit; font-size: .8125rem; padding: .45rem .75rem; border-radius: 999px; opacity: .82; white-space: nowrap; transition: opacity .2s ease, background-color .25s ease; }
-  nav a:hover { opacity: 1; text-decoration: none; background: rgba(255,255,255,.35); }
-  nav a.on { opacity: 1; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 4px rgba(0,0,0,.08); }
-  .nav.dark { color: #fff; }
+  nav { display: flex; gap: .1rem; overflow-x: auto; scrollbar-width: none; }
+  nav a { color: inherit; font-size: 1rem; font-weight: 500; letter-spacing: -0.005em; padding: .66rem .95rem; border-radius: 999px; white-space: nowrap; transition: color .2s ease, background-color .25s ease; }
+  nav a:hover { text-decoration: none; background: rgba(0,0,0,.06); }
+  nav a.on { color: #fff; background: var(--ink); }
+  .nav.dark { color: #fff; --gb: rgba(16,18,22,.72); --gb2: rgba(16,18,22,.58); --gl: rgba(255,255,255,.24); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 12px 34px rgba(0,0,0,.32); }
   .nav.dark nav a:hover { background: rgba(255,255,255,.14); }
-  .nav.dark nav a.on { background: rgba(255,255,255,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
-  @media (max-width: 760px) { .nav { height: auto; flex-direction: column; align-items: stretch; gap: .2rem; padding: .55rem .5rem .45rem; border-radius: 22px; } .nav.small { height: auto; } .name { padding-left: .6rem; } nav a { padding: .35rem .6rem; } }
+  .nav.dark nav a.on { color: var(--ink); background: #fff; }
+  .nav.dark::before, .nav.dark::after { opacity: .2; }
+  @media (max-width: 1080px) { nav a { font-size: .9375rem; padding: .6rem .7rem; } }
+  @media (max-width: 880px) { .nav { height: auto; flex-direction: column; align-items: stretch; gap: .15rem; padding: .65rem .5rem .5rem; border-radius: 24px; } .nav.small { height: auto; } .name { padding-left: .7rem; font-size: 1.125rem; } nav a { padding: .55rem .8rem; } }
 </style>
 <script>
   const nav = document.getElementById("nav");
   const links = [...nav.querySelectorAll("nav a")];
   const targets = links.map((a) => document.querySelector(a.getAttribute("href")));
-  let ticking = false;
+  let ticking = false, shown = -1;
   const update = () => {
     ticking = false;
     const y = nav.getBoundingClientRect().top + nav.offsetHeight / 2;
@@ -33,8 +35,10 @@ const items = [["About", "#about"], ["Research", "#research"], ["Publications", 
     let cur = -1;
     targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= innerHeight * 0.35) cur = i; });
     links.forEach((a, i) => a.classList.toggle("on", i === cur));
+    if (cur !== shown) { shown = cur; const a = links[cur], row = a?.parentElement; if (a && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - row.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: "smooth" }); }
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener("resize", update);
+  addEventListener("tonechange", update);
   update();
 </script>

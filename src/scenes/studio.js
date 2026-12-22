@@ -1,5 +1,5 @@
 import {
-  ACESFilmicToneMapping, BoxGeometry, Color, DirectionalLight, DoubleSide, Mesh,
+  ACESFilmicToneMapping, BoxGeometry, CanvasTexture, Color, DirectionalLight, DoubleSide, Mesh,
   MeshBasicMaterial, PCFShadowMap, PMREMGenerator, Scene, WebGLRenderer,
 } from "three";
 
@@ -19,31 +19,42 @@ export function makeRenderer(host, { maxPixels = 2.6e6 } = {}) {
   return { renderer, fit };
 }
 
-export function studioLight(renderer, scene, { sky = 0xdfe8f2, ground = 0x8d9499, level = 1 } = {}) {
-  const room = new Scene();
-  const box = new BoxGeometry();
-  const lamp = (color, gain, sx, sy, sz, x, y, z) => {
-    const m = new Mesh(box, new MeshBasicMaterial({ color: new Color(color).multiplyScalar(gain), side: DoubleSide }));
-    m.scale.set(sx, sy, sz); m.position.set(x, y, z); room.add(m);
+const falloff = () => {
+  const c = document.createElement("canvas"); c.width = c.height = 128;
+  const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 8, 64, 64, 74);
+  g.addColorStop(0, "#fff"); g.addColorStop(0.55, "#d6d6d6"); g.addColorStop(1, "#3a3a3a");
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  return new CanvasTexture(c);
+};
+
+export function studioLight(renderer, scene, { level = 1 } = {}) {
+  const room = new Scene(), box = new BoxGeometry(), soft = falloff();
+  const wall = (color, gain, size, at, map = null) => {
+    const m = new Mesh(box, new MeshBasicMaterial({ color: new Color(color).multiplyScalar(gain * level), map, side: DoubleSide }));
+    m.scale.set(...size); m.position.set(...at); m.lookAt(0, at[1] === 0 ? 0 : 0.001, 0); room.add(m); return m;
   };
-  lamp(sky, 0.55 * level, 40, 0.1, 40, 0, 16, 0);
-  lamp(ground, 0.32 * level, 40, 0.1, 40, 0, -14, 0);
-  lamp(0xb9c6d2, 0.42 * level, 0.1, 30, 40, -20, 0, 0);
-  lamp(0xb9c6d2, 0.36 * level, 0.1, 30, 40, 20, 0, 0);
-  lamp(0xc6d2dc, 0.42 * level, 40, 30, 0.1, 0, 0, 20);
-  lamp(0x9fb0bd, 0.32 * level, 40, 30, 0.1, 0, 0, -20);
-  lamp(0xffffff, 9 * level, 11, 0.2, 6, -4, 12, 5);
-  lamp(0xffffff, 5 * level, 0.2, 9, 3, 14, 4, 6);
-  lamp(0xeaf4ff, 4 * level, 0.2, 7, 2, -15, 2, -4);
+  const plain = (color, gain, size, at) => { const m = wall(color, gain, size, at); m.rotation.set(0, 0, 0); };
+  plain(0xd9e4ee, 0.62, [40, 0.1, 40], [0, 17, 0]);
+  plain(0x7d858b, 0.3, [40, 0.1, 40], [0, -15, 0]);
+  plain(0xc3cfd9, 0.56, [0.1, 34, 40], [-20, 0, 0]);
+  plain(0xaebcc8, 0.3, [0.1, 34, 40], [20, 0, 0]);
+  plain(0xcdd8e0, 0.58, [40, 34, 0.1], [0, 0, 20]);
+  plain(0x93a3b0, 0.26, [40, 34, 0.1], [0, 0, -20]);
+  wall(0xffffff, 11, [9, 6, 0.1], [-6, 12, 6], soft);
+  wall(0xffffff, 7, [2.4, 11, 0.1], [14, 5, 7], soft);
+  wall(0xe6f1ff, 6, [2, 9, 0.1], [-15, 3, -5], soft);
+  wall(0xffffff, 4.5, [8, 1.2, 0.1], [3, 4, 15], soft);
+  wall(0x05070a, 1, [5, 9, 0.1], [9, 1, 14]);
+  wall(0x05070a, 1, [5, 9, 0.1], [-13, -1, 9]);
   const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(room, 0.025).texture;
+  scene.environment = pmrem.fromScene(room, 0.012, 0.1, 100, { size: 512 }).texture;
   pmrem.dispose();
-  const key = new DirectionalLight(0xffffff, 1.9 * level);
-  key.position.set(-3.5, 8, 4.5);
+  const key = new DirectionalLight(0xfffaf2, 2.1 * level);
+  key.position.set(-4, 8, 5);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 4;
-  Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 20 });
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.bias = -0.0004; key.shadow.normalBias = 0.008; key.shadow.radius = 5;
+  Object.assign(key.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 1, far: 20 });
   scene.add(key, key.target);
   return key;
 }
