@@ -3,8 +3,8 @@ import Story from "./Story.astro";
 const r = (n, alt, cap, pos) => ({ src: `/img/r/${n}_1800.jpg`, set: `/img/r/${n}_900.jpg 900w, /img/r/${n}_1800.jpg 1800w`, alt, cap, pos });
 const imgs = [
   r("climate", "Aerial view of a boat on a river winding through rainforest", "Amazon river, aerial view"),
-  r("arbo", "Close-up of a mosquito on a green leaf", "Aedes mosquito", "80% 45%"),
-  r("malaria", "Wooden boat on a calm Amazon river at sunrise", "River travel in the Amazon"),
+  { ...r("arbo", "Close-up of a mosquito on a green leaf", "Aedes mosquito", "80% 45%"), sceneCap: "Aedes aegypti, dengue vector (3D model)", scene: "aedes", tags: ["Lyre-shaped lines on the thorax", "Pale bands on the abdomen", "White rings on the legs"], sceneAlt: "Detailed 3D model of a female Aedes aegypti mosquito resting on a leaf" },
+  { ...r("malaria", "Wooden boat on a calm Amazon river at sunrise", "River travel in the Amazon"), sceneCap: "Anopheles darlingi, malaria vector (3D model)", scene: "anopheles", tags: ["Palps as long as the proboscis", "Spotted wings", "White hind feet"], sceneAlt: "Detailed 3D model of a female Anopheles darlingi mosquito resting with its body tilted" },
   r("sero", "Edson Ascencio talking with residents during a community visit", "Community visit, Peruvian Amazon", "45% 50%"),
   r("models", "Aerial view of meandering river channels through forest", "Meandering channels, aerial view"),
   { ...r("remote", "Drone flying over a misty mountain valley", "Drone image of a river community, Loreto"), scene: "scan", tags: ["Drone image", "Water", "Vegetation", "Roofs and walkway"], sceneAlt: "Drone scanning an aerial image of a river community in Loreto, which separates into water, vegetation and roof layers" },
@@ -20,7 +20,7 @@ const lines = [
 ---
 <Story id="research" side="right" title="Research" lede="Lines of work across climate, infectious diseases and the methods behind them." imgs={imgs}>
   {lines.map(([t, d, ps], i) => (
-    <article class={`step${imgs[i].scene ? " long" : ""}`} data-img={i}>
+    <article class={`step${imgs[i].scene ? " long" : ""}`} data-img={i} data-of={imgs[i].scene} style={["aedes", "anopheles"].includes(imgs[i].scene) ? "--len:250vh" : undefined}>
       <div class="pin">
         <h3 class="big" data-scrub>{t}</h3>
         <p class="body" data-scrub>{d}</p>
@@ -31,6 +31,8 @@ const lines = [
 </Story>
 <script>
   import { whenNear } from "../scenes/load.js";
-  const host = document.querySelector("#research [data-scene=scan]"), step = document.querySelector("#research .step.long");
-  whenNear(step, () => import("../scenes/scan.js").then((m) => m.mountScan(host, { step, still: matchMedia("(prefers-reduced-motion: reduce)").matches })));
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mount = (name, run) => { const step = document.querySelector(`#research [data-of=${name}]`), host = document.querySelector(`#research [data-scene=${name}]`); whenNear(step, () => run(host, { step, still, kind: name })); };
+  mount("scan", (host, o) => import("../scenes/scan.js").then((m) => m.mountScan(host, o)));
+  ["aedes", "anopheles"].forEach((name) => mount(name, (host, o) => import("../scenes/macro.js").then((m) => m.mountMacro(host, o))));
 </script>

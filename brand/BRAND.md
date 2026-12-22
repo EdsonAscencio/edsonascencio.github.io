@@ -55,6 +55,14 @@ WebGL scenes, self-hosted and loaded after the page.
 - **Projects** opens with the nadir photo set in motion in the browser (`src/scenes/living.js`,
   map from `scripts/village_motion.py`): water, canopy and a slight hover. It is an animated photo,
   not footage.
+- **Study sites** (Projects, first step; `src/scenes/atlas.js`): satellite relief that flies from Latin
+  America to Lima, the western Amazon and the Iquitos-Nauta road. Assets come from
+  `scripts/study_map.py`. Relief is exaggerated. Only published study areas are drawn, with no
+  village locations. The imagery credit line stays on the page.
+- **Mosquitoes** (Research, dengue and malaria; `src/scenes/macro.js`, `mosquito.js`, `insect.js`):
+  *Aedes aegypti* and *Anopheles darlingi* females, generated in code. Diagnostic features follow
+  Rueda 2004 and the UF FMEL adult table (*Aedes*) and Sallum et al. 2020 (*Anopheles*); proportions
+  and poses are illustrative. The photo stays, out of focus, behind the model.
 - **Menu**: 66 px high, 16 px text, near-solid ground; dark over photos, white text, current
   section filled.
 Reduced motion shows still frames; without WebGL 2 or with data saving on, the photos stay.

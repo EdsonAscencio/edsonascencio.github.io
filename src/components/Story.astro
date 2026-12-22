@@ -24,7 +24,7 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
       </div>
     </div>
   </div>
-  <div class="flow" data-caps={JSON.stringify(imgs.map((m) => m.cap ?? ""))}>
+  <div class="flow" data-caps={JSON.stringify(imgs.map((m) => [m.cap ?? "", m.sceneCap ?? m.cap ?? ""]))}>
     <div class="col"><slot /></div>
   </div>
 </section>
@@ -48,6 +48,12 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
   .scene { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity .6s ease; background: radial-gradient(120% 80% at 60% 30%, #2c5560 0%, #12303a 52%, #081a22 100%); }
   .scene:global(.live) { visibility: visible; opacity: 1; }
   .scene :global(canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .scene:is([data-scene=aedes], [data-scene=anopheles]) { background: linear-gradient(to bottom, rgba(5,16,20,.28), rgba(5,16,20,.1) 45%, rgba(5,16,20,.34)); }
+  figure img { filter: blur(0); }
+  figure:global(.soft) img { filter: blur(22px) saturate(1.1) brightness(.82); transition: filter .7s ease, transform 1.6s var(--ease-out); }
+  .scene :global(.leads) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .scene :global(.leads line) { stroke: rgba(255,255,255,.8); stroke-width: 1; }
+  .scene :global(.leads circle) { fill: #fff; }
   .tag { position: absolute; left: 0; top: 0; z-index: 1; padding: .32rem .7rem; border-radius: 999px; color: #fff; font-size: .78rem; line-height: 1.2; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
   .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.08) 60%); opacity: calc(1 - var(--p)); }
   .topshade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.38), rgba(0,0,0,0) 26%); opacity: var(--p); pointer-events: none; }
@@ -146,11 +152,13 @@ const { id, title, lede, side = "right", imgs, band = false } = Astro.props;
         st.figs.forEach((f, k) => { const v = f.querySelector("video"); if (v && k !== best) v.pause(); });
         if (media.tagName === "VIDEO" && !still) media.play().catch(() => {});
         st.cur = best;
-        st.cap.textContent = st.caps[best];
       }
+      const text = st.caps[st.cur][st.figs[st.cur].querySelector(".scene.live") ? 1 : 0];
+      if (st.cap.textContent !== text) st.cap.textContent = text;
     });
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("scenechange", update);
   addEventListener("resize", () => { state.forEach((st) => { st.geo = null; }); update(); });
   update();
 </script>

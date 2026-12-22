@@ -4,16 +4,32 @@ import Story from "./Story.astro";
 const p = (n, alt, cap, pos) => ({ src: `/img/p/${n}_1800.jpg`, set: `/img/p/${n}_900.jpg 900w, /img/p/${n}_1800.jpg 1800w`, alt, cap, pos });
 const imgs = [
   { src: "/img/aerial/village_2200.jpg", set: "/img/aerial/village_1200.jpg 1200w, /img/aerial/village_2200.jpg 2200w", alt: "Aerial view of a river community in Loreto with a covered walkway over flooded ground", cap: "River community, Loreto", pos: "50% 45%", living: "/img/aerial/village_motion.webp" },
+  { ...p("atlas", "Satellite map of Latin America with the 340 study cities marked", "Study sites on satellite relief"), scene: "atlas", tags: ["Lima and Callao", "Pastaza", "Amazon", "Yavarí", "Iquitos", "Nauta"], sceneAlt: "Relief map that travels from 340 Latin American cities to Lima, three river corridors of the western Amazon and the road from Iquitos to Nauta" },
   p("team", "Field team in project vests standing by a river", "Field team, Peruvian Amazon", "50% 40%"),
   p("salurbal", "Group photo of the SALURBAL team in front of a historic building", "SALURBAL group meeting, Mexico", "50% 75%"),
   p("riverisle", "Rainforest island on a wide Amazon river", "River and forest, Amazon basin", "55% 50%"),
   { src: "/img/field_llanchama.jpg", alt: "Edson Ascencio talking with two residents of Llanchama, Loreto, during a community visit", cap: "Community visit in Llanchama, Loreto", pos: "30% 60%" },
   p("canopy", "Aerial view of dense rainforest canopy", "Amazon rainforest canopy"),
 ];
+const sites = [
+  ["Latin America", "PM2.5 exposure in 340 cities of eight countries", "https://doi.org/10.1088/1748-9326/ae20a4"],
+  ["Lima and Callao", "Surface urban heat islands in 50 districts", "https://doi.org/10.1088/1748-9326/acdca9"],
+  ["Western Amazon", "Malaria and mobility along three rivers in Ecuador, Peru and Brazil", "https://doi.org/10.1136/bmjopen-2023-078911"],
+  ["Iquitos–Nauta road, Loreto", "Environmental monitoring in ten villages", "https://doi.org/10.1038/s41598-026-74610-4"],
+];
 ---
 <Story id="projects" side="left" title="Projects" lede="Research projects in Peru and Latin America, with their funders and roles." imgs={imgs}>
+  <article class="step long" data-img="1" style="--len:380vh">
+    <div class="pin">
+      <h3 class="big" data-scrub>Study sites</h3>
+      <ol class="sites" data-scrub>
+        {sites.map(([where, what, url]) => <li data-stop><span class="where">{where}</span><a href={url}>{what}</a></li>)}
+      </ol>
+      <p class="credit" data-scrub>Imagery: <a href="https://cloudless.eox.at">Sentinel-2 cloudless</a> by EOX (contains modified Copernicus Sentinel data 2016, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, colour-adjusted), NASA Blue Marble. Relief: NOAA. Boundaries: Natural Earth, INEI.</p>
+    </div>
+  </article>
   {projects.map((x, i) => (
-    <article class="step" data-img={i + 1}>
+    <article class="step" data-img={i + 2}>
       <p class="kicker" data-scrub><span class="num">{x.years}</span></p>
       <h3 class="big" data-scrub>{x.url ? <a class="plain" href={x.url}>{x.name}</a> : x.name}</h3>
       <p class="meta" data-scrub><span class="role">{x.role}</span><span class="muted">{x.funderUrl ? <a href={x.funderUrl}>{x.funder}</a> : x.funder}</span></p>
@@ -22,8 +38,20 @@ const imgs = [
     </article>
   ))}
 </Story>
+<style>
+  .sites { list-style: none; margin: .4rem 0 0; padding: 0; max-width: 27rem; }
+  .sites li { position: relative; padding: .8rem 0 .8rem 1.3rem; border-left: 2px solid var(--hair); transition: opacity .45s ease, border-color .45s ease; }
+  .sites .where { display: block; font-weight: 600; font-size: clamp(1.1rem, 1.5vw, 1.3rem); letter-spacing: -.015em; line-height: 1.25; }
+  .sites a { font-size: 1rem; line-height: 1.4; }
+  :global(.tour) .sites li:not(.at) { opacity: .45; }
+  :global(.tour) .sites li.at { border-color: var(--green); }
+  .credit { margin: 1.6rem 0 0; max-width: 27rem; font-size: .75rem; line-height: 1.45; color: var(--ink2); }
+  @media (max-width: 820px) { .sites li { padding: .42rem 0 .42rem .9rem; } .sites .where { font-size: 1.02rem; } .sites a { font-size: .9rem; } .credit { margin-top: .8rem; font-size: .68rem; } }
+</style>
 <script>
   import { whenNear } from "../scenes/load.js";
+  const tour = document.querySelector("#projects .step.long");
+  whenNear(tour, () => import("../scenes/atlas.js").then((m) => m.mountAtlas(document.querySelector("#projects [data-scene=atlas]"), { step: tour, still: matchMedia("(prefers-reduced-motion: reduce)").matches })));
   const figure = document.querySelector("#projects [data-living]");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) whenNear(figure, () => import("../scenes/living.js").then((m) => m.mountLiving(figure)));
 </script>
