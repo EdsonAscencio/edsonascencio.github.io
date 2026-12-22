@@ -39,3 +39,13 @@ the hero's second button, the sticky publication filters and the title cards ove
 Scroll: hero text lifts and fades, photo shrinks slightly; aerial openers pin while the image
 zooms out and the glass card rises; headings, rows and list items reveal on entry; publication
 counters count up once. Reduced motion: no pinning or movement, opacity only.
+
+## 3D drone and layers (2026-12-22)
+Two WebGL scenes (three.js, self-hosted, loaded after the page): the drone in the hero, which
+hovers over the corner of the photo, follows the pointer and flies down beside the reader; and
+Research, Remote sensing, where it scans a drone image of a river community in Loreto that then
+separates into water, vegetation and roof planes. The drone model is built in code
+(`src/scenes/drone.js`) and carries no maker's brand. Water and vegetation come from the colours
+of the photo and the roofs are traced by hand (`scripts/drone_layers.py`): they illustrate the
+method and are not results. Reduced motion shows one still frame; without WebGL 2 or with data
+saving on, the page keeps the photos alone.

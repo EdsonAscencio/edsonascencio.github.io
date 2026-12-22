@@ -7,7 +7,7 @@ const imgs = [
   r("malaria", "Wooden boat on a calm Amazon river at sunrise", "River travel in the Amazon"),
   r("sero", "Edson Ascencio talking with residents during a community visit", "Community visit, Peruvian Amazon", "45% 50%"),
   r("models", "Aerial view of meandering river channels through forest", "Meandering channels, aerial view"),
-  r("remote", "Drone flying over a misty mountain valley", "Drone imagery"),
+  { ...r("remote", "Drone flying over a misty mountain valley", "Drone image of a river community, Loreto"), scene: "scan", tags: ["Drone image", "Water", "Vegetation", "Roofs and walkway"], sceneAlt: "Drone scanning an aerial image of a river community in Loreto, which separates into water, vegetation and roof layers" },
 ];
 const lines = [
   ["Climate and infectious diseases", "How temperature, rainfall and heat shape infectious disease and health outcomes across Latin America.", [["Surface urban heat islands across vulnerable populations", "https://doi.org/10.1088/1748-9326/acdca9"], ["PM2.5 exposure across 340 Latin American cities", "https://doi.org/10.1088/1748-9326/ae20a4"]]],
@@ -20,10 +20,17 @@ const lines = [
 ---
 <Story id="research" side="right" title="Research" lede="Lines of work across climate, infectious diseases and the methods behind them." imgs={imgs}>
   {lines.map(([t, d, ps], i) => (
-    <article class="step" data-img={i}>
-      <h3 class="big" data-scrub>{t}</h3>
-      <p class="body" data-scrub>{d}</p>
-      {ps.length > 0 && <ul class="papers" data-scrub>{ps.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul>}
+    <article class={`step${imgs[i].scene ? " long" : ""}`} data-img={i}>
+      <div class="pin">
+        <h3 class="big" data-scrub>{t}</h3>
+        <p class="body" data-scrub>{d}</p>
+        {ps.length > 0 && <ul class="papers" data-scrub>{ps.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul>}
+      </div>
     </article>
   ))}
 </Story>
+<script>
+  import { whenNear } from "../scenes/load.js";
+  const host = document.querySelector("#research [data-scene=scan]"), step = document.querySelector("#research .step.long");
+  whenNear(step, () => import("../scenes/scan.js").then((m) => m.mountScan(host, { step, still: matchMedia("(prefers-reduced-motion: reduce)").matches })));
+</script>
